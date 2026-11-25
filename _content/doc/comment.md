@@ -633,7 +633,9 @@ By keeping URLs in a separate section,
 this format only minimally interrupts the flow of the actual text.
 It also roughly matches the Markdown
 [shortcut reference link format](https://spec.commonmark.org/0.30/#shortcut-reference-link),
-without the optional title text.
+without the optional title text:
+a link starts at the right-most (innermost) "[" and ends with the first "]" following it.
+For example, in "... [Text [Link] ...", "[Link]" represents the link, not "[Text [Link]".
 
 If there is no corresponding URL declaration,
 then (except for doc links, described in the next section)
