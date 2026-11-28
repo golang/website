@@ -231,6 +231,10 @@ setting by default and can opt in with `tlsupki=1`.
 AlgorithmIdentifier, after the RSAPublicKey structure of an RSA public key
 and after its public exponent, and after the named curve of an ECDSA public key.
 
+[`ParseECPrivateKey`](/pkg/crypto/x509#ParseECPrivateKey) now rejects trailing data after the ECPrivateKey
+structure, matching [`ParsePKCS1PrivateKey`](/pkg/crypto/x509#ParsePKCS1PrivateKey). This also applies to EC keys
+embedded in PKCS #8 and parsed with [`ParsePKCS8PrivateKey`](/pkg/crypto/x509#ParsePKCS8PrivateKey).
+
 <!-- 6-stdlib/99-minor/crypto/x509/81798.md -->
 [`ParseCertificate`](/pkg/crypto/x509#ParseCertificate) and [`ParseCertificateRequest`](/pkg/crypto/x509#ParseCertificateRequest) now reject trailing data
 after the value of the key usage, basic constraints, subject alternative
