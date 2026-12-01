@@ -237,9 +237,9 @@ after the value of the key usage, basic constraints, subject alternative
 name, extended key usage and certificate policies extensions.
 
 <!-- 6-stdlib/99-minor/crypto/x509/params.md -->
-Signature algorithm parameters other than NULL or absent for RSA PKCS #1 v1.5,
-and other than absent for ECDSA, are no longer accepted in certificates,
-certificate requests, and revocation lists.
+Signature algorithm parameters other than NULL or absent for RSA PKCS #1 v1.5
+and ECDSA are no longer accepted in certificates, certificate requests, and
+revocation lists.
 
 #### [`debug/macho`](/pkg/debug/macho/)
 
