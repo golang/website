@@ -63,7 +63,7 @@ around [`bufio.Scanner.Scan`](/pkg/bufio#Scanner.Scan), which may cause scanning
 go unreported. <!-- /issue/17747/ -->
 
 The [`sqlrowserr`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/sqlrowserr)
-analyzer performs a similar check for loops around [`sql.Rows.Next`](/pkg/sql#Rows.Next),
+analyzer performs a similar check for loops around [`sql.Rows.Next`](/pkg/database/sql#Rows.Next),
 so that iteration errors are correctly distinguished from a smaller result.
 
 ## Runtime {#runtime}
@@ -308,7 +308,7 @@ Aside from the package name, the actual API is identical.
 #### [`go/build`](/pkg/go/build/)
 
 <!-- 6-stdlib/99-minor/go/build/75129.md -->
-The [`build.ArchChar`](/pkg/build#ArchChar) function is deprecated, as it no longer varies by architecture.
+The [`ArchChar`](/pkg/go/build#ArchChar) function is deprecated, as it no longer varies by architecture.
 
 #### [`go/doc`](/pkg/go/doc/)
 
@@ -319,7 +319,7 @@ The new [`Deprecated`](/pkg/go/doc#Deprecated) function reports the deprecation 
 
 <!-- 6-stdlib/99-minor/go/parser/79802.md -->
 The [`ResolveFile`](/pkg/go/parser#ResolveFile) function performs legacy syntactic identifier
-resolution on an [`ast.File`](/pkg/ast#File) syntax tree. This resolution is
+resolution on an [`ast.File`](/pkg/go/ast#File) syntax tree. This resolution is
 deprecated; new applications should instead use [`go/types`](/pkg/go/types).
 This function is provided to ease the transition away from the old
 resolution in applications that mostly parse files in
@@ -520,7 +520,7 @@ the process within an AppContainer using the provided SID and capabilities.
 <!-- 6-stdlib/99-minor/testing/fstest/80822.md -->
 <!-- go.dev/issue/80822 -->
 
-The `ReadAt` methods of files returned by [`testing/fstest.MapFile.Open`](/pkg/testing/fstest#MapFile.Open)
+The `ReadAt` methods of files returned by [`testing/fstest.MapFS.Open`](/pkg/testing/fstest#MapFS.Open)
 now return [`io.EOF`](/pkg/io#EOF) when called with an offset at or beyond the end
 of the file, as required by [`io.ReaderAt`](/pkg/io#ReaderAt).
 
