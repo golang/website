@@ -400,6 +400,7 @@ The new method [`Server.HandleRequest`](/pkg/net/http#Server.HandleRequest) hand
 The long-deprecated [`Transport.CancelRequest`](/pkg/net/http#Transport.CancelRequest) now does nothing.
 Use [`NewRequestWithContext`](/pkg/net/http#NewRequestWithContext) (available since Go 1.13)
 to create a cancellable request.
+The previous behavior can be restored with the `httptransportcancelrequest=1` GODEBUG setting.
 
 <!-- 6-stdlib/99-minor/net/http/79656.md -->
 <!-- go.dev/issue/79656 -->
