@@ -141,7 +141,7 @@ A linker command line option `-splitdwarf` can be used to enable or disable
 split DWARF.
 This option may be removed in a future Go release.
 
-## Bootstrap {#boostrap}
+## Bootstrap {#bootstrap}
 
 <!-- go.dev/issue/69315 -->
 As mentioned in the [Go 1.26 release notes](/doc/go1.26#bootstrap), Go 1.28 now requires
