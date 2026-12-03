@@ -545,3 +545,12 @@ On Windows, the monotonic clock used by [`Now`](/pkg/time#Now) now has a resolut
 100 nanoseconds. Previously, its resolution was on the order of milliseconds.
 This improves the precision of elapsed-time measurements, such as those
 made with [`Since`](/pkg/time#Since).
+
+## Ports {#ports}
+
+### AIX
+
+<!-- go.dev/issue/83648 -->
+
+The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked broken.
+See [issue 83648](/issue/83648) for details.
