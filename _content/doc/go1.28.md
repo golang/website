@@ -561,3 +561,10 @@ made with [`Since`](/pkg/time#Since).
 
 The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked broken.
 See [issue 83648](/issue/83648) for details.
+
+### WebAssembly {#wasm}
+
+<!-- go.dev/issue/63131 -->
+
+A fully 32-bit implementation of the WebAssembly port has been added under `GOARCH=wasm32` on `GOOS=wasip1`. This is similar to `GOARCH=wasm`, except that pointers and `int` are 32-bit, providing better interoperability with the host.
+Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the linear memory.
