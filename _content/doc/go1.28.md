@@ -55,6 +55,13 @@ The `GOFIPS140=certified` alias now selects v1.26.0 of the
 Support GOAMD64=local, like GOAMD64=vx,
 where x is the value for the local micro-architecture.
 
+<!-- go.dev/issue/83639 -->
+When verifying signatures from `sum.golang.org`, the Go command now requires an
+ML-DSA-44 signature in addition to the existing Ed25519 signature. Setting
+`GOSUMDB` to explicitly use only the Ed25519 key
+(`GOSUMDB=sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8`)
+restores the previous behavior.
+
 ### Vet {#vet}
 
 The new [`scannererr`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/scannererr)
