@@ -388,12 +388,12 @@ rounding. It uses a hardware fused multiply-add instruction where available.
 #### [`net`](/pkg/net/)
 
 <!-- 6-stdlib/99-minor/net/29678.md -->
-The [`IPMask`](/pkg/net#IPMask), [`IPNet`](/pkg/net#IPNet), and [`HardwareAddr`](/pkg/net#HardwareAddr) types each now implement
+The [`IPMask`](/pkg/net#IPMask), and [`HardwareAddr`](/pkg/net#HardwareAddr) types each now implement
 a [`encoding.TextUnmarshaler`](/pkg/encoding#TextUnmarshaler) method. This method will recognize
 the current marshaling of those types, as well as a planned future
 marshaling format. The future marshaling format will be readable
 in JSON format, unlike the current format which is a base64 encoding.
-The future marshaling format will become the default in a later Go release.
+The future marshaling format will become the default in Go 1.30.
 This is being done as a two-step process so that JSON generated
 by this release of Go can still be read by earlier releases of Go.
 
