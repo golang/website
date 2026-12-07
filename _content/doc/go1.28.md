@@ -488,6 +488,11 @@ and [`Value.Addr`](/pkg/reflect#Value.Addr),
 are unchanged, as are [`Zero`](/pkg/reflect#Zero) and all
 operations on pointers to such values.
 
+<!-- 6-stdlib/99-minor/reflect/83633.md -->
+
+[`Type.CanSeq`](/pkg/reflect#Type.CanSeq) now reports false for send-only channel types, since
+[`Value.Seq`](/pkg/reflect#Value.Seq) panics when it tries to receive from such a channel.
+
 #### [`regexp`](/pkg/regexp/)
 
 <!-- 6-stdlib/99-minor/regexp/61902.md -->
