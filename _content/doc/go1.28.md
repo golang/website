@@ -75,32 +75,33 @@ so that iteration errors are correctly distinguished from a smaller result.
 
 ## Runtime {#runtime}
 
-### Memory profile {#memory-profile}
+### Process memory profile {#procmem-profile}
 <!-- go.dev/issue/79179 -->
 
-A new profile type that breaks down the process's resident set size (RSS) is
-now available.
-The new profile type, named `memory`, is supported in the [`runtime/pprof`](/pkg/runtime/pprof) package
-and as a [`net/http/pprof`](/pkg/net/http/pprof) endpoint, `/debug/pprof/memory`.
+A new profile type that breaks down the process's memory usage into Go and
+non-Go memory is now available.
+It can be accessed as `procmem` via [`runtime/pprof.Lookup`](/pkg/runtime/pprof#Lookup)
+and [`net/http/pprof`](/pkg/net/http/pprof).
 
-Go developers are often confused when the operating system reports much more
-memory usage than the heap profile shows.
-That's because the existing `inuse_space` heap profile only shows a sample of
-objects that were live at the most recently completed garbage collection.
-With the default garbage collection configuration, this is often less than
-half of RSS.
+Go developers are often confused when the heap profile shows less than half of
+a process's resident set size (RSS).
+That's because it only accounts for live heap objects, leaving out dead objects
+(often around half the heap under default GC settings) and other Go and non-Go
+memory.
 
-The new memory profile is a superset of the `inuse_space` heap profile that
-closes this gap by breaking down RSS into Go and non-Go memory.
-Go memory is further split into the heap, stacks, and runtime metadata.
-The heap includes the same live object samples as the heap profile, as well
-as dead objects the most recently completed garbage collection found
-unreachable.
-On Linux, non-Go memory is further split into file-backed and shared memory,
-and anonymous memory.
+The `procmem` profile closes this gap.
+Go memory is taken from [`runtime/metrics`](/pkg/runtime/metrics) and split
+into the heap, stacks, and runtime metadata. The heap includes sampled live and
+dead objects from the most recent GC cycle.
+Non-Go memory, such as C allocations, is estimated from OS memory statistics
+(currently RSS on Linux and Darwin), so the profile typically totals RSS. On
+Linux, it is further split into file-backed/shared and anonymous memory.
 
-The runtime work that supports the memory profile can be turned off using
-`GODEBUG=memoryprofile=0`. If you encounter a need to set this `GODEBUG`, please [file an issue](/issue/new).
+Since `procmem` is a superset of the `inuse_space` heap profile, it should be
+preferred for most uses.
+
+The runtime work supporting `procmem` can be disabled with
+`GODEBUG=procmemprofile=0`. If you encounter a need to set this `GODEBUG`, please [file an issue](/issue/new).
 
 Special thanks to Felix Geisendörfer and Nick Ripley at Datadog for
 contributing this work.
