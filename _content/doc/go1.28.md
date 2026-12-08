@@ -119,6 +119,14 @@ version Go 1.24 or later. Packages targeting Go 1.23 (for instance, via
 rejected unless updated to at least `go 1.24`.
 See [issue #83032](/issue/83032).
 
+<!-- go.dev/issue/83837 -->
+The compiler now rejects the conversion of a value to an interface type
+if the type contains [runtime/cgo.Incomplete], such as a C struct type
+that is declared but not defined. Go does not necessarily have complete
+size or layout information for these types, so they must not be
+allocated on the Go heap, or copied by Go. A pointer to such a value can
+still be converted to an interface type.
+
 ## Linker {#linker}
 
 <!-- go.dev/issue/62577 -->
@@ -453,6 +461,29 @@ The new [`MustParse`](/pkg/net/url#MustParse) function returns the parsed [`URL`
 or panics on error.
 It can simplify some common uses of [`Parse`](/pkg/net/url#Parse).
 For instance, initializing variables with valid URL string constants.
+
+#### [`reflect`](/pkg/reflect/)
+
+<!-- go.dev/issue/83837 -->
+[`Value.Interface`](/pkg/reflect#Value.Interface),
+[`TypeAssert`](/pkg/reflect#TypeAssert`),
+and [`Value.Convert`](/pkg/reflect#Value.Convert) now panic for a
+type that contains [`runtime/cgo.Incomplete`](/pkg/reflect#runtime/cgo.Incomplete),
+such as a C struct type that is declared but not defined,
+and [`Value.CanInterface`](/pkg/reflect#Value.CanInterface) and
+[`Value.CanConvert`](/pkg/reflect#Value.CanConvert) report false.
+Go does not necessarily have complete size or layout information for these types,
+so values of them must not be allocated or copied by Go,
+and each of these operations makes a copy.
+For the same reason, [`Value.Call`](/pkg/reflect#Value.Call) and
+[`MakeFunc`](/pkg/reflect#MakeFunc) panic for a function
+type with a parameter or result of such a type.
+In-place operations, such as [`Value.Set`](/pkg/reflect#Value.Set),
+[`Value.SetZero`](/pkg/reflect#Value.SetZero),
+[`Value.Field`](/pkg/reflect#Value.Field),
+and [`Value.Addr`](/pkg/reflect#Value.Addr),
+are unchanged, as are [`Zero`](/pkg/reflect#Zero) and all
+operations on pointers to such values.
 
 #### [`regexp`](/pkg/regexp/)
 
