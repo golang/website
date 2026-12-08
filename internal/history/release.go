@@ -14,6 +14,26 @@ import "html/template"
 // The table is sorted by date, breaking ties with newer versions first.
 var Releases = []*Release{
 	{
+		Date: Date{2026, 12, 8}, Version: Version{1, 27, 5},
+		Security: &FixSummary{
+			Packages:   []string{"encoding/json", "encoding/json/v2", "mime", "mime/multipart", "net/http"},
+		},
+		Bug: &FixSummary{
+			Components: []template.HTML{"cgo", "the <code>go</code> command", "the compiler", "the runtime"},
+			Packages:   []string{"crypto/fips140", "crypto/tls", "encoding/json", "net", "net/http", "time"},
+		},
+	},
+	{
+		Date: Date{2026, 12, 8}, Version: Version{1, 26, 12},
+		Security: &FixSummary{
+			Packages:   []string{"mime", "mime/multipart", "net/http"},
+		},
+		Bug: &FixSummary{
+			Components: []template.HTML{"cgo", "the <code>go</code> command", "the compiler", "the runtime"},
+			Packages:   []string{"crypto/aes", "crypto/fips140", "crypto/tls", "net", "net/http", "testing", "time"},
+		},
+	},
+	{
 		Date: Date{2026, 11, 10}, Version: Version{1, 27, 4},
 		Security: &FixSummary{
 			Components: []template.HTML{"cgo", "the <code>go</code> command", "the compiler", "the linker"},
