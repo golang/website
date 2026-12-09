@@ -623,19 +623,9 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `cmd/go: drop support for binary-only packages`
 - `cmd/go: identify error for binary-only packages when loading`
 
-### TODO: accepted [proposal 35487](/issue/35487) (from RELNOTE comment in [CL 851546](/cl/851546))
-- `x/tools/go/analysis/vet: export cmd/vet and cmd/fix's []*Analyzer suites`
-- `go/analysis/unitchecker: make main.go example use vet.Suite`
-
 ### TODO: accepted [proposal 40337](/issue/40337) (from RELNOTE comment in [CL 848607](/cl/848607))
 - `crypto/dsa: deprecate and remove from crypto/x509 and x/crypto/ssh`
 - `ssh: remove DSA support`
-
-### TODO: accepted [proposal 60630](/issue/60630) (from RELNOTE comment in [CL 846345](/cl/846345), RELNOTE comment in [CL 846365](/cl/846365), RELNOTE comment in [CL 848069](/cl/848069))
-- `golang.org/x/exp/collection/sorted: add Map/Set based on key order`
-- `collections/sorted: Map, a map based on key order`
-- `collections/sorted: Set, a set based on key order`
-- `collections/sorted: treap implementation of Map`
 
 ### TODO: accepted [proposal 61236](/issue/61236) (from RELNOTE comment in [CL 790320](/cl/790320), RELNOTE comment in [CL 790321](/cl/790321))
 - `sync/atomic: add Uint64Pair`
@@ -661,44 +651,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 66107](/issue/66107) (from RELNOTE comment in [CL 813680](/cl/813680))
 - `text/template: range over func and int`
 - `text/template: update range documentation`
-
-### TODO: accepted [proposal 68021](/issue/68021) (from RELNOTE comment in [CL 836966](/cl/836966))
-- `go/ast: add ParseDirective`
-- `internal/astutil: drop Directive in favor of go1.26's ast.Directive`
-
-### TODO: accepted [proposal 69095](/issue/69095) (from RELNOTE comment in [CL 816501](/cl/816501), RELNOTE comment in [CL 817083](/cl/817083), RELNOTE comment in [CL 817641](/cl/817641), RELNOTE comment in [CL 817642](/cl/817642), RELNOTE comment in [CL 817742](/cl/817742), RELNOTE comment in [CL 817761](/cl/817761), RELNOTE comment in [CL 817820](/cl/817820), RELNOTE comment in [CL 817840](/cl/817840), RELNOTE comment in [CL 817841](/cl/817841), RELNOTE comment in [CL 817842](/cl/817842), RELNOTE comment in [CL 817860](/cl/817860), RELNOTE comment in [CL 817880](/cl/817880), RELNOTE comment in [CL 817881](/cl/817881), RELNOTE comment in [CL 817900](/cl/817900), RELNOTE comment in [CL 817920](/cl/817920), RELNOTE comment in [CL 817921](/cl/817921), RELNOTE comment in [CL 817940](/cl/817940), RELNOTE comment in [CL 817960](/cl/817960), RELNOTE comment in [CL 817980](/cl/817980), RELNOTE comment in [CL 817981](/cl/817981), RELNOTE comment in [CL 818000](/cl/818000), RELNOTE comment in [CL 818020](/cl/818020), RELNOTE comment in [CL 818021](/cl/818021), RELNOTE comment in [CL 818040](/cl/818040), RELNOTE comment in [CL 818060](/cl/818060), RELNOTE comment in [CL 818080](/cl/818080))
-- `all, x/build/cmd/relui: automate go directive maintenance in golang.org/x repositories`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-- `all: upgrade go directive to at least 1.26.0 [generated]`
-
-### TODO: accepted [proposal 69230](/issue/69230) (from RELNOTE comment in [CL 845385](/cl/845385), RELNOTE comment in [CL 860921](/cl/860921))
-- `golang.org/x/exp/collection/set: new package with a generic set type`
-- `collection/set: Set, a canonical representation for map-based sets`
-- `collection/set: pre-size Union and compare map pointers directly`
 
 ### TODO: accepted [proposal 69491](/issue/69491) (from RELNOTE comment in [CL 826645](/cl/826645), RELNOTE comment in [CL 861988](/cl/861988), RELNOTE comment in [CL 862135](/cl/862135), RELNOTE comment in [CL 862136](/cl/862136), RELNOTE comment in [CL 863174](/cl/863174), RELNOTE comment in [CL 863701](/cl/863701), RELNOTE comment in [CL 864553](/cl/864553), RELNOTE comment in [CL 864554](/cl/864554), RELNOTE comment in [CL 864555](/cl/864555), RELNOTE comment in [CL 864556](/cl/864556), RELNOTE comment in [CL 864557](/cl/864557), RELNOTE comment in [CL 864558](/cl/864558), RELNOTE comment in [CL 864559](/cl/864559), RELNOTE comment in [CL 864560](/cl/864560), RELNOTE comment in [CL 866026](/cl/866026), RELNOTE comment in [CL 866169](/cl/866169), RELNOTE comment in [CL 866561](/cl/866561), RELNOTE comment in [CL 866562](/cl/866562), RELNOTE comment in [CL 866563](/cl/866563), RELNOTE comment in [CL 866564](/cl/866564), RELNOTE comment in [CL 866565](/cl/866565), RELNOTE comment in [CL 866671](/cl/866671), RELNOTE comment in [CL 866708](/cl/866708), RELNOTE comment in [CL 866864](/cl/866864), RELNOTE comment in [CL 869381](/cl/869381), RELNOTE comment in [CL 869402](/cl/869402))
 - `go/types/exportdata: add Encode, Decode functions [freeze exception]`
@@ -729,16 +681,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `all: use go/types/exportdata instead of vendored gcexportdata`
 - `internal/exportdata: delegate to go/types/exportdata in go1.28`
 
-### TODO: accepted [proposal 69559](/issue/69559) (from RELNOTE comment in [CL 845326](/cl/845326))
-- `golang.org/x/exp/collection/hashed: Map, a generic hash table with custom hash function and equivalence relation`
-- `collection/hashed: Map, a hash-table based mapping`
-
-### TODO: accepted [proposal 69573](/issue/69573) (from RELNOTE comment in [CL 845885](/cl/845885), RELNOTE comment in [CL 845886](/cl/845886), RELNOTE comment in [CL 846705](/cl/846705))
-- `x/tools/go/gcexportdata: drop experimental bundle API`
-- `cmd/apidiff: plumb token.FileSet from main; trim LoadMode`
-- `cmd/apidiff: stop using gcexportdata.{Read,Write}Bundle`
-- `go/gcexportdata: remove bundle functionality`
-
 ### TODO: accepted [proposal 6977](/issue/6977) (from RELNOTE comment in [CL 855321](/cl/855321))
 - `spec: allow embedding overlapping interfaces`
 - `go/types, types2: avoid repeated checking of same type in validType`
@@ -754,10 +696,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `cmd/internal/obj/riscv: compress function returns`
 - `cmd/internal/obj/riscv: compress jumps with known immediates`
 
-### TODO: accepted [proposal 71151](/issue/71151) (from RELNOTE comment in [CL 814440](/cl/814440))
-- `strings, bytes: add CutLast`
-- `go/analysis/passes/modernize: support {strings,bytes}.CutLast in stringscut`
-
 ### TODO: accepted [proposal 71497](/issue/71497) (from RELNOTE comment in [CL 806921](/cl/806921), RELNOTE comment in [CL 808061](/cl/808061), RELNOTE comment in [CL 809760](/cl/809760), RELNOTE comment in [CL 810320](/cl/810320), RELNOTE comment in [CL 810321](/cl/810321), RELNOTE comment in [CL 811740](/cl/811740), RELNOTE comment in [CL 811780](/cl/811780), RELNOTE comment in [CL 813081](/cl/813081), RELNOTE comment in [CL 813440](/cl/813440), RELNOTE comment in [CL 814781](/cl/814781))
 - `encoding/json/v2: new API for encoding/json`
 - `_content/doc/jsonv2-migration: encoding/json/v2 migration guide`
@@ -770,14 +708,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `encoding/json/v2: further clarify "string" wording`
 - `_content/doc/tutorial/json: add encoding/json/v2 tutorial`
 - `encoding/json: reference v2 tutorial and migration guide from package docs`
-
-### TODO: accepted [proposal 71671](/issue/71671) (from RELNOTE comment in [CL 690655](/cl/690655))
-- `all: remove support for windows/arm`
-- `windows: drop arm`
-
-### TODO: accepted [proposal 73101](/issue/73101) (from RELNOTE comment in [CL 843885](/cl/843885))
-- `x/crypto/acme: support for acme profiles`
-- `acme: adds support for profiles draft`
 
 ### TODO: accepted [proposal 74958](/issue/74958) (from RELNOTE comment in [CL 802144](/cl/802144))
 - `` go/scanner: add `(*Scanner).End()` ``
@@ -793,14 +723,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `go/doc/comment: never rewrite into smart quotes`
 - `/internal/godoc/dochtml/internal/render: fix tests`
 
-### TODO: accepted [proposal 77704](/issue/77704) (from RELNOTE comment in [CL 817000](/cl/817000))
-- `x/crypto/acme: support standards compliant order finalization`
-- `acme: support standards-compliant order finalization`
-
-### TODO: accepted [proposal 78064](/issue/78064) (from RELNOTE comment in [CL 819740](/cl/819740))
-- `x/net/http2: deprecate Transport and Server`
-- `http2: deprecate Transport and Server`
-
 ### TODO: accepted [proposal 78387](/issue/78387) (from RELNOTE comment in [CL 816700](/cl/816700))
 - `` cmd/go: disallow `go list ...` in module mode ``
 - `gopls/internal/test/marker: do not use go list ... in module mode`
@@ -809,10 +731,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `simd: architecture and vector-size agnostic SIMD intrinsics under a GOEXPERIMENT`
 - `internal/cpu: detect RISC-V VLENB when the vector extension is available`
 - `simd, simd/archsimd: correct package documentation`
-
-### TODO: accepted [proposal 78995](/issue/78995) (from RELNOTE comment in [CL 859422](/cl/859422))
-- `x/tools/go/ast/inspector: add Cursor.Unparen{,Enclosing} methods`
-- `go/ast/inspector: add Cursor.Unparen{,Enclosing} methods`
 
 ### TODO: accepted [proposal 79427](/issue/79427) (from RELNOTE comment in [CL 805500](/cl/805500), RELNOTE comment in [CL 824004](/cl/824004), RELNOTE comment in [CL 826624](/cl/826624), RELNOTE comment in [CL 826645](/cl/826645), RELNOTE comment in [CL 829444](/cl/829444), RELNOTE comment in [CL 852225](/cl/852225), RELNOTE comment in [CL 861988](/cl/861988), RELNOTE comment in [CL 863174](/cl/863174), RELNOTE comment in [CL 866671](/cl/866671))
 - `cmd/compile,cmd/go: decouple export data formats used by compiler and x/tools`
@@ -825,22 +743,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `internal/gcimporter: break dependency on objectpath`
 - `internal/gcimporter: move legacy code to gcexportdata`
 - `{std,cmd}/vendor: update x/tools to 1257c91`
-
-### TODO: accepted [proposal 80024](/issue/80024) (from RELNOTE comment in [CL 790900](/cl/790900))
-- `all: blanket approval for String and GoString methods`
-- `go/types/internal/play: show Cursor path`
-
-### TODO: accepted [proposal 80584](/issue/80584) (from RELNOTE comment in [CL 845508](/cl/845508))
-- `golang.org/x/exp/collection/hashed: Set, a set based on a hash table that uses the element type's custom hash function and equivalence relation`
-- `collection/hashed: Set, a hash-table based set`
-
-### TODO: accepted [proposal 81227](/issue/81227) (from RELNOTE comment in [CL 847566](/cl/847566), RELNOTE comment in [CL 847567](/cl/847567), RELNOTE comment in [CL 848205](/cl/848205), RELNOTE comment in [CL 848225](/cl/848225), RELNOTE comment in [CL 857142](/cl/857142))
-- `x/crypto/openpgp: isolate, tag, delete`
-- `openpgp: carve out openpgp as a module`
-- `openpgp: delete module`
-- `openpgp: make carved out openpgp module fetchable`
-- `openpgp: tidy module`
-- `data/reports: update GO-2026-5932`
 
 ### TODO: accepted [proposal 81662](/issue/81662) (from RELNOTE comment in [CL 832864](/cl/832864))
 - `cmd/cgo: add cgo without a C toolchain as a GOEXPERIMENT`
