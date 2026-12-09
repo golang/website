@@ -189,6 +189,19 @@ to the Go 1 compatibility promise.
 
 TODO: Expand.
 
+### New go/types/exportdata package {#go_types_exportdata}
+
+<!-- go.dev/issue/69491 -->
+
+The new [`go/types/exportdata`](/pkg/go/types/exportdata) package provides a codec for type
+export data. [`Encode`](/pkg/go/types/exportdata#Encode) returns an encoding of a [`go/types.Package`](/pkg/go/types#Package),
+and [`Decode`](/pkg/go/types/exportdata#Decode) reconstructs the package from that encoding, allowing
+tools to save and reload type information without type-checking
+from source. The encoding may be "deep", describing all objects
+reachable from the package's API, or "shallow", describing only the
+package's own objects.
+This package may be used to decode the files produced by `go list -export`.
+
 ### Minor changes to the library {#minor_library_changes}
 
 #### [`crypto/ecdsa`](/pkg/crypto/ecdsa/)
@@ -643,35 +656,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 63999](/issue/63999) (from RELNOTE comment in [CL 802980](/cl/802980))
 - `sync/atomic: add Max/Min operators`
 - `cmd/internal/obj/arm64: add LDSMAX, LDSMIN, LDUMAX, LDUMIN instructions`
-
-### TODO: accepted [proposal 69491](/issue/69491) (from RELNOTE comment in [CL 826645](/cl/826645), RELNOTE comment in [CL 861988](/cl/861988), RELNOTE comment in [CL 862135](/cl/862135), RELNOTE comment in [CL 862136](/cl/862136), RELNOTE comment in [CL 863174](/cl/863174), RELNOTE comment in [CL 863701](/cl/863701), RELNOTE comment in [CL 864553](/cl/864553), RELNOTE comment in [CL 864554](/cl/864554), RELNOTE comment in [CL 864555](/cl/864555), RELNOTE comment in [CL 864556](/cl/864556), RELNOTE comment in [CL 864557](/cl/864557), RELNOTE comment in [CL 864558](/cl/864558), RELNOTE comment in [CL 864559](/cl/864559), RELNOTE comment in [CL 864560](/cl/864560), RELNOTE comment in [CL 866026](/cl/866026), RELNOTE comment in [CL 866169](/cl/866169), RELNOTE comment in [CL 866561](/cl/866561), RELNOTE comment in [CL 866562](/cl/866562), RELNOTE comment in [CL 866563](/cl/866563), RELNOTE comment in [CL 866564](/cl/866564), RELNOTE comment in [CL 866565](/cl/866565), RELNOTE comment in [CL 866671](/cl/866671), RELNOTE comment in [CL 866708](/cl/866708), RELNOTE comment in [CL 866864](/cl/866864), RELNOTE comment in [CL 869381](/cl/869381), RELNOTE comment in [CL 869402](/cl/869402))
-- `go/types/exportdata: add Encode, Decode functions [freeze exception]`
-- `go/gcexportdata: update package docs + minor tweaks`
-- `internal/gcimporter: break dependency on objectpath`
-- `internal/gcimporter: {En,De}code API`
-- `internal/gcimporter: remove old API`
-- `internal/gcimporter: move legacy code to gcexportdata`
-- `internal/gcimporter: lossless position encoding`
-- `internal/gcimporter: use only the public API in tests`
-- `internal/gcimporter: delete dead and duplicate tests`
-- `internal/gcimporter: split gcimporter_test.go by kind of test`
-- `internal/gcimporter: enable K case of TestIssue61561`
-- `internal/gcimporter: express compiler tests as a txtar corpus`
-- `internal/gcimporter: dissolve iexport_go118_test.go`
-- `internal/gcimporter: compare std export data from go list with source`
-- `internal/gcimporter: add compatibility test for export data`
-- `internal/exportdata: rename from internal/gcimporter`
-- `internal/exportdata: improve package doc`
-- `internal/gcimporter: merge the std round-trip tests`
-- `internal/gcimporter: type-check corpus cases against decoded deps`
-- `internal/gcimporter: move remaining source-text tests to the corpus`
-- `internal/gcimporter: tighten comparison of decoded packages`
-- `internal/gcimporter: reorganize test files`
-- `{std,cmd}/vendor: update x/tools to 1257c91`
-- `go/types/exportdata: publish codec for i-format type export data`
-- `internal/exportdata: isolate environment-specific test code`
-- `all: use go/types/exportdata instead of vendored gcexportdata`
-- `internal/exportdata: delegate to go/types/exportdata in go1.28`
 
 ### TODO: accepted [proposal 70638](/issue/70638) (from RELNOTE comment in [CL 798580](/cl/798580), RELNOTE comment in [CL 801000](/cl/801000))
 - `go/types: add Info.ImplicitConversions mapping`
