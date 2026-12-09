@@ -619,10 +619,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `runtime/secret: add new package`
 - `runtime/secret: enable secret support on loong64`
 
-### TODO: accepted [proposal 28152](/issue/28152) (from RELNOTE comment in [CL 799002](/cl/799002))
-- `cmd/go: drop support for binary-only packages`
-- `cmd/go: identify error for binary-only packages when loading`
-
 ### TODO: accepted [proposal 40337](/issue/40337) (from RELNOTE comment in [CL 848607](/cl/848607))
 - `crypto/dsa: deprecate and remove from crypto/x509 and x/crypto/ssh`
 - `ssh: remove DSA support`
@@ -647,10 +643,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 63999](/issue/63999) (from RELNOTE comment in [CL 802980](/cl/802980))
 - `sync/atomic: add Max/Min operators`
 - `cmd/internal/obj/arm64: add LDSMAX, LDSMIN, LDUMAX, LDUMIN instructions`
-
-### TODO: accepted [proposal 66107](/issue/66107) (from RELNOTE comment in [CL 813680](/cl/813680))
-- `text/template: range over func and int`
-- `text/template: update range documentation`
 
 ### TODO: accepted [proposal 69491](/issue/69491) (from RELNOTE comment in [CL 826645](/cl/826645), RELNOTE comment in [CL 861988](/cl/861988), RELNOTE comment in [CL 862135](/cl/862135), RELNOTE comment in [CL 862136](/cl/862136), RELNOTE comment in [CL 863174](/cl/863174), RELNOTE comment in [CL 863701](/cl/863701), RELNOTE comment in [CL 864553](/cl/864553), RELNOTE comment in [CL 864554](/cl/864554), RELNOTE comment in [CL 864555](/cl/864555), RELNOTE comment in [CL 864556](/cl/864556), RELNOTE comment in [CL 864557](/cl/864557), RELNOTE comment in [CL 864558](/cl/864558), RELNOTE comment in [CL 864559](/cl/864559), RELNOTE comment in [CL 864560](/cl/864560), RELNOTE comment in [CL 866026](/cl/866026), RELNOTE comment in [CL 866169](/cl/866169), RELNOTE comment in [CL 866561](/cl/866561), RELNOTE comment in [CL 866562](/cl/866562), RELNOTE comment in [CL 866563](/cl/866563), RELNOTE comment in [CL 866564](/cl/866564), RELNOTE comment in [CL 866565](/cl/866565), RELNOTE comment in [CL 866671](/cl/866671), RELNOTE comment in [CL 866708](/cl/866708), RELNOTE comment in [CL 866864](/cl/866864), RELNOTE comment in [CL 869381](/cl/869381), RELNOTE comment in [CL 869402](/cl/869402))
 - `go/types/exportdata: add Encode, Decode functions [freeze exception]`
@@ -681,10 +673,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `all: use go/types/exportdata instead of vendored gcexportdata`
 - `internal/exportdata: delegate to go/types/exportdata in go1.28`
 
-### TODO: accepted [proposal 6977](/issue/6977) (from RELNOTE comment in [CL 855321](/cl/855321))
-- `spec: allow embedding overlapping interfaces`
-- `go/types, types2: avoid repeated checking of same type in validType`
-
 ### TODO: accepted [proposal 70638](/issue/70638) (from RELNOTE comment in [CL 798580](/cl/798580), RELNOTE comment in [CL 801000](/cl/801000))
 - `go/types: add Info.ImplicitConversions mapping`
 - `gopls/internal/analysis/ptrtoerror: detect inconsistent use of E/*E as error`
@@ -695,27 +683,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `cmd/internal/obj/riscv: use compressed branch instructions`
 - `cmd/internal/obj/riscv: compress function returns`
 - `cmd/internal/obj/riscv: compress jumps with known immediates`
-
-### TODO: accepted [proposal 71497](/issue/71497) (from RELNOTE comment in [CL 806921](/cl/806921), RELNOTE comment in [CL 808061](/cl/808061), RELNOTE comment in [CL 809760](/cl/809760), RELNOTE comment in [CL 810320](/cl/810320), RELNOTE comment in [CL 810321](/cl/810321), RELNOTE comment in [CL 811740](/cl/811740), RELNOTE comment in [CL 811780](/cl/811780), RELNOTE comment in [CL 813081](/cl/813081), RELNOTE comment in [CL 813440](/cl/813440), RELNOTE comment in [CL 814781](/cl/814781))
-- `encoding/json/v2: new API for encoding/json`
-- `_content/doc/jsonv2-migration: encoding/json/v2 migration guide`
-- `encoding/json/v2: add Multiline example`
-- `encoding/json/v2: make Deterministic doc more approachable`
-- `encoding/json/v2: document custom marshal option adherence`
-- `encoding/json/v2: add MarshalerTo and UnmarshalerFrom examples`
-- `encoding/json/v2: clarify "string" invalid types`
-- `encoding/json/jsontext: clarify safety of AvailableBuffer`
-- `encoding/json/v2: further clarify "string" wording`
-- `_content/doc/tutorial/json: add encoding/json/v2 tutorial`
-- `encoding/json: reference v2 tutorial and migration guide from package docs`
-
-### TODO: accepted [proposal 74958](/issue/74958) (from RELNOTE comment in [CL 802144](/cl/802144))
-- `` go/scanner: add `(*Scanner).End()` ``
-- `cmd/cover: use Scanner.End for token end positions`
-
-### TODO: accepted [proposal 75836](/issue/75836) (from RELNOTE comment in [CL 827644](/cl/827644))
-- `all: end support for macOS 12 in Go 1.27`
-- `internal/dl: update minimum macOS version for Go 1.27`
 
 ### TODO: accepted [proposal 76975](/issue/76975) (from RELNOTE comment in [CL 732420](/cl/732420), RELNOTE comment in [CL 801520](/cl/801520)), accepted [proposal 54312](/issue/54312) (from RELNOTE comment in [CL 732420](/cl/732420))
 - `` go/doc: reconsider comment rewrites of `''` to `”` ``
