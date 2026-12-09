@@ -12,4 +12,6 @@ func main() {
 	fmt.Println(s[:2])
 
 	fmt.Println(s[1:])
+
+	fmt.Println(s[:])
 }
