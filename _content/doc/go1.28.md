@@ -171,6 +171,8 @@ We expect that Go 1.30 will require a minor release of Go 1.28 or later for boot
 
 ### SIMD {#simd}
 
+<!-- go.dev/issue/83009, go.dev/issue/73787 -->
+
 The new [`simd`](/pkg/simd) and [`simd/archsimd`](/pkg/simd/archsimd) packages provide access to SIMD
 (single instruction, multiple data) operations. The [`simd`](/pkg/simd) package
 provides portable, vector-size-agnostic types and operations, and the
@@ -186,7 +188,6 @@ by setting `GOEXPERIMENT=simd` at build time. That API is not subject
 to the Go 1 compatibility promise.
 
 TODO: Expand.
-<!-- go.dev/issue/83009 -->
 
 ### Minor changes to the library {#minor_library_changes}
 
@@ -320,7 +321,9 @@ drivers (such as `cmd/vet`, `gopls`, and `staticcheck`), and specific
 analyzers (sometimes called checks or linters).
 Aside from the package name, the actual API is identical.
 
-<!-- TODO: I will expand this into a whole section of the
+<!-- go.dev/issue/82690, go.dev/issue/82464
+
+     TODO: I will expand this into a whole section of the
      release notes when the #82464 work lands. --adonovan
 -->
 
@@ -554,7 +557,7 @@ On Linux, [`SysProcAttr`](/pkg/syscall#SysProcAttr) has new fields to support en
 for newly spawned subprocesses.
 
 <!-- 6-stdlib/99-minor/syscall/80415.md -->
-<!-- go.dev/issue/80415 -->
+<!-- go.dev/issue/80415, go.dev/issue/65611 -->
 On Windows, [`SysProcAttr`](/pkg/syscall#SysProcAttr) has several new fields to support additional process
 creation features: `Jobs` (`[]Handle`) specifies a list of job object handles
 to associate with the new process, `Console` (`Handle`) specifies a console
@@ -628,10 +631,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `crypto/dsa: deprecate and remove from crypto/x509 and x/crypto/ssh`
 - `ssh: remove DSA support`
 
-### TODO: accepted [proposal 54312](/issue/54312) (from RELNOTE comment in [CL 732420](/cl/732420))
-- `` go/doc: reconsider comment rewrites of `''` to `”` ``
-- `go/doc/comment: never rewrite into smart quotes`
-
 ### TODO: accepted [proposal 60630](/issue/60630) (from RELNOTE comment in [CL 846345](/cl/846345), RELNOTE comment in [CL 846365](/cl/846365), RELNOTE comment in [CL 848069](/cl/848069))
 - `golang.org/x/exp/collection/sorted: add Map/Set based on key order`
 - `collections/sorted: Map, a map based on key order`
@@ -651,21 +650,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `go/analysis/passes/printf: disallow %d formatting of pointers`
 - `go/analysis/passes/printf: reject %d of pointer or chan`
 
-### TODO: accepted [proposal 63131](/issue/63131) (from RELNOTE comment in [CL 836645](/cl/836645), RELNOTE comment in [CL 836646](/cl/836646), RELNOTE comment in [CL 836647](/cl/836647), RELNOTE comment in [CL 836648](/cl/836648), RELNOTE comment in [CL 836651](/cl/836651), RELNOTE comment in [CL 836652](/cl/836652), RELNOTE comment in [CL 836653](/cl/836653), RELNOTE comment in [CL 836654](/cl/836654), RELNOTE comment in [CL 836655](/cl/836655), RELNOTE comment in [CL 836656](/cl/836656), RELNOTE comment in [CL 839465](/cl/839465), RELNOTE comment in [CL 839485](/cl/839485))
-- `cmd/compile: create GOARCH=wasm32 [freeze exception]`
-- `cmd/compile: preserve nil checks for SIMD array operations`
-- `cmd/compile: optimize constant-size equality with 32-bit lengths`
-- `cmd/compile: fold redundant extensions on WebAssembly`
-- `cmd/compile, cmd/link, runtime: distinguish pointer and register widths`
-- `internal/goarch, cmd/internal/sys: define the wasm32 architecture`
-- `cmd/compile, cmd/internal/obj: add wasm32 code generation`
-- `runtime, cmd/link, reflect: support wasm32 function values`
-- `runtime, internal: implement wasm32 runtime and assembly`
-- `all: share WebAssembly library implementations with wasm32`
-- `runtime, syscall: use typed WASI pointers on wasm32`
-- `cpu: share WebAssembly CPU definitions with wasm32`
-- `go/analysis/passes/asmdecl: support wasm32`
-
 ### TODO: accepted [proposal 63659](/issue/63659) (from RELNOTE comment in [CL 802680](/cl/802680))
 - `all: standardize -help behavior in go project tools`
 - `cmd/go: print flags in -h / -help`
@@ -673,11 +657,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 63999](/issue/63999) (from RELNOTE comment in [CL 802980](/cl/802980))
 - `sync/atomic: add Max/Min operators`
 - `cmd/internal/obj/arm64: add LDSMAX, LDSMIN, LDUMAX, LDUMIN instructions`
-
-### TODO: accepted [proposal 65611](/issue/65611) (from RELNOTE comment in [CL 843445](/cl/843445), RELNOTE comment in [CL 864842](/cl/864842))
-- `x/sys/windows: allow specifying Security Capabilities in SysProcAttr`
-- `syscall: update Windows SysProcAttr with new features`
-- `syscall: update Windows SysProcAttr with new features`
 
 ### TODO: accepted [proposal 66107](/issue/66107) (from RELNOTE comment in [CL 813680](/cl/813680))
 - `text/template: range over func and int`
@@ -800,10 +779,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `x/crypto/acme: support for acme profiles`
 - `acme: adds support for profiles draft`
 
-### TODO: accepted [proposal 73787](/issue/73787) (from RELNOTE comment in [CL 819140](/cl/819140))
-- `simd/archsimd: architecture-specific SIMD intrinsics under a GOEXPERIMENT`
-- `simd, simd/archsimd: correct package documentation`
-
 ### TODO: accepted [proposal 74958](/issue/74958) (from RELNOTE comment in [CL 802144](/cl/802144))
 - `` go/scanner: add `(*Scanner).End()` ``
 - `cmd/cover: use Scanner.End for token end positions`
@@ -812,7 +787,8 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `all: end support for macOS 12 in Go 1.27`
 - `internal/dl: update minimum macOS version for Go 1.27`
 
-### TODO: accepted [proposal 76975](/issue/76975) (from RELNOTE comment in [CL 732420](/cl/732420), RELNOTE comment in [CL 801520](/cl/801520))
+### TODO: accepted [proposal 76975](/issue/76975) (from RELNOTE comment in [CL 732420](/cl/732420), RELNOTE comment in [CL 801520](/cl/801520)), accepted [proposal 54312](/issue/54312) (from RELNOTE comment in [CL 732420](/cl/732420))
+- `` go/doc: reconsider comment rewrites of `''` to `”` ``
 - `cmd/gofmt: don't rewrite into smart quotes`
 - `go/doc/comment: never rewrite into smart quotes`
 - `/internal/godoc/dochtml/internal/render: fix tests`
@@ -869,7 +845,3 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 81662](/issue/81662) (from RELNOTE comment in [CL 832864](/cl/832864))
 - `cmd/cgo: add cgo without a C toolchain as a GOEXPERIMENT`
 - `internal/goexperiment: add cgobindings experiment`
-
-### TODO: accepted [proposal 82690](/issue/82690) (from RELNOTE comment in [CL 863561](/cl/863561))
-- `GOEXPERIMENT=vetfiles to guard support for go.vet-file specified analyzers in go test`
-- `cmd/go: add GOEXPERIMENT=vetfiles flag`
