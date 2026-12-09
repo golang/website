@@ -52,8 +52,10 @@ The `GOFIPS140=certified` alias now selects v1.26.0 of the
 [FIPS 140-3 Go Cryptographic Module](/doc/security/fips140), which obtained
 [CMVP Certificate #5581](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5581).
 
-Support GOAMD64=local, like GOAMD64=vx,
-where x is the value for the local micro-architecture.
+<!-- go.dev/issue/60338 -->
+The `GOAMD64` environment variable now accepts a new value `local`,
+which selects the highest microarchitecture level (`v1`–`v4`) supported by
+the local CPU.
 
 <!-- go.dev/issue/83639 -->
 When verifying signatures from `sum.golang.org`, the Go command now requires an
@@ -64,10 +66,11 @@ restores the previous behavior.
 
 ### Vet {#vet}
 
+<!-- go.dev/issue/17747 -->
 The new [`scannererr`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/scannererr)
 analyzer checks for failure to handle scanner errors after a loop
 around [`bufio.Scanner.Scan`](/pkg/bufio#Scanner.Scan), which may cause scanning or I/O errors to
-go unreported. <!-- /issue/17747/ -->
+go unreported.
 
 The [`sqlrowserr`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/sqlrowserr)
 analyzer performs a similar check for loops around [`sql.Rows.Next`](/pkg/database/sql#Rows.Next),
@@ -121,7 +124,7 @@ See [issue #83032](/issue/83032).
 
 <!-- go.dev/issue/83837 -->
 The compiler now rejects the conversion of a value to an interface type
-if the type contains [runtime/cgo.Incomplete], such as a C struct type
+if the type contains [`runtime/cgo.Incomplete`](/pkg/runtime/cgo#Incomplete), such as a C struct type
 that is declared but not defined. Go does not necessarily have complete
 size or layout information for these types, so they must not be
 allocated on the Go heap, or copied by Go. A pointer to such a value can
@@ -162,7 +165,7 @@ This option may be removed in a future Go release.
 <!-- go.dev/issue/69315 -->
 As mentioned in the [Go 1.26 release notes](/doc/go1.26#bootstrap), Go 1.28 now requires
 Go 1.26.0 or later for bootstrap.
-We expect that Go 1.30 will require a minor release of Go 1.28.0 or later for bootstrap.
+We expect that Go 1.30 will require a minor release of Go 1.28 or later for bootstrap.
 
 ## Standard library {#library}
 
@@ -202,7 +205,7 @@ insecure.
 The `signature_algorithms_cert` extension is no longer sent, because some
 middleboxes reject it when it includes ML-DSA. As a result, support for SHA-1
 signatures in certificates is no longer advertised by default. The extension
-can be re-enabled, without ML-DSA, with the `tlssigalgscert=1` GODEBUG option.
+can be re-enabled, without ML-DSA, with the `tlssigalgscert=1` `GODEBUG` option.
 
 <!-- 6-stdlib/99-minor/crypto/tls/82402.md -->
 Clients now check server certificates against a local
@@ -235,7 +238,7 @@ an unavailable index in an explicitly configured cache. A malformed embedded
 SCT extension causes verification to fail when a cache is explicitly
 configured or found during discovery. A revoked certificate is
 reported as a [`CertificateVerificationError`](/pkg/crypto/tls#CertificateVerificationError) wrapping [`ErrUPKIRevoked`](/pkg/crypto/tls#ErrUPKIRevoked).
-The [GODEBUG setting](/doc/godebug) `tlsupki=0` disables checking with
+The [`GODEBUG` setting](/doc/godebug) `tlsupki=0` disables checking with
 the platform-default cache. Programs targeting Go 1.27 or earlier use this
 setting by default and can opt in with `tlsupki=1`.
 
@@ -287,19 +290,19 @@ file, as required by [`io.ReaderAt`](/pkg/io#ReaderAt).
 #### [`encoding/base32`](/pkg/encoding/base32/)
 
 <!-- 6-stdlib/99-minor/encoding/base32/20235.md -->
-[`Encoding.EncodedLen`](/pkg/encoding/base32#Encoding.EncodedLen) now panics if the encoded length overflows int,
+[`Encoding.EncodedLen`](/pkg/encoding/base32#Encoding.EncodedLen) now panics if the encoded length overflows `int`,
 rather than returning a negative number.
 
 #### [`encoding/base64`](/pkg/encoding/base64/)
 
 <!-- 6-stdlib/99-minor/encoding/base64/20235.md -->
-[`Encoding.EncodedLen`](/pkg/encoding/base64#Encoding.EncodedLen) now panics if the encoded length overflows int,
+[`Encoding.EncodedLen`](/pkg/encoding/base64#Encoding.EncodedLen) now panics if the encoded length overflows `int`,
 rather than returning a negative number.
 
 #### [`flag`](/pkg/flag/)
 
 <!-- 6-stdlib/99-minor/flag/65675.md -->
-The new [`FlagSet.All`](/pkg/flag#FlagSet.All) method returns an iterator over all the flags in the FlagSet;
+The new [`FlagSet.All`](/pkg/flag#FlagSet.All) method returns an iterator over all the flags in the `FlagSet`;
 the function [`All`](/pkg/flag#All) does the same for the global [`CommandLine`](/pkg/flag#CommandLine) flag set.
 The new [`Flag.IsSet`](/pkg/flag#Flag.IsSet) field indicates whether the flag has been set.
 
@@ -309,7 +312,7 @@ The new [`Flag.IsSet`](/pkg/flag#Flag.IsSet) field indicates whether the flag ha
 <!-- go.dev/issue/82465 -->
 
 The API of the Go analysis framework, first published in 2019 at
-[`golang.org/x/tools/go/analysis`](/pkg/golang.org/x/tools/go/analysis) as part of the Go 1.12 reorganization
+[`golang.org/x/tools/go/analysis`](https://pkg.go.dev/golang.org/x/tools/go/analysis) as part of the Go 1.12 reorganization
 of `cmd/vet`, is now part of the standard library.
 The new [`go/analysis`](/pkg/go/analysis) package declares the types, such as [`Analyzer`](/pkg/go/analysis#Analyzer),
 [`Pass`](/pkg/go/analysis#Pass), and [`Diagnostic`](/pkg/go/analysis#Diagnostic), that define the interface between analysis
@@ -356,18 +359,18 @@ formerly used in the Go specification.)
 The new [`StrictlyComparable`](/pkg/go/types#StrictlyComparable) function reports whether values of a given type are [strictly comparable](/ref/spec#Comparison_operators).
 
 <!-- 6-stdlib/99-minor/go/types/79603.md -->
-Added [`NewTypeList`](/pkg/go/types#NewTypeList) and [`NewTypeParamList`](/pkg/go/types#NewTypeParamList) constructors to
+The new [`NewTypeList`](/pkg/go/types#NewTypeList) and [`NewTypeParamList`](/pkg/go/types#NewTypeParamList) functions
 create [`TypeList`](/pkg/go/types#TypeList) and [`TypeParamList`](/pkg/go/types#TypeParamList) instances
 from slices of their respective element types.
 
 <!-- 6-stdlib/99-minor/go/types/80449.md -->
-The new [`Scope.Objects`](/pkg/go/types#Scope.Objects) method returns the sequence of Objects in the Scope.
+The new [`Scope.Objects`](/pkg/go/types#Scope.Objects) method returns the sequence of [`Object`](/pkg/go/types#Object)s in the [`Scope`](/pkg/go/types#Scope).
 
 #### [`log/slog`](/pkg/log/slog/)
 
 <!-- 6-stdlib/99-minor/log/slog/81838.md -->
 <!-- go.dev/issue/81838 -->
-In Go 1.27.1, direct calls to [`Handler.WithGroup`](/pkg/log/slog#Handler.WithGroup) that passed `""`, including
+Previously, direct calls to [`Handler.WithGroup`](/pkg/log/slog#Handler.WithGroup) that passed `""`, including
 those inside [`MultiHandler`](/pkg/log/slog#MultiHandler), would erroneously insert a group with name `""`
 instead of doing nothing. This bug is now fixed.
 
@@ -382,7 +385,7 @@ that cannot be replaced.
 #### [`math`](/pkg/math/)
 
 <!-- 6-stdlib/99-minor/math/82653.md -->
-The new [`FMA32`](/pkg/math#FMA32) function computes x\*y + z for float32 values with only one
+The new [`FMA32`](/pkg/math#FMA32) function computes `x*y + z` for `float32` values with only one
 rounding. It uses a hardware fused multiply-add instruction where available.
 
 #### [`net`](/pkg/net/)
@@ -398,7 +401,7 @@ This is being done as a two-step process so that JSON generated
 by this release of Go can still be read by earlier releases of Go.
 
 <!-- 6-stdlib/99-minor/net/63118.md -->
-<!-- https://go.dev/issue/63118 -->
+<!-- go.dev/issue/63118 -->
 The unused [`DNSConfigError`](/pkg/net#DNSConfigError) type is deprecated.
 
 #### [`net/http`](/pkg/net/http/)
@@ -416,7 +419,7 @@ The new method [`Server.HandleRequest`](/pkg/net/http#Server.HandleRequest) hand
 The long-deprecated [`Transport.CancelRequest`](/pkg/net/http#Transport.CancelRequest) now does nothing.
 Use [`NewRequestWithContext`](/pkg/net/http#NewRequestWithContext) (available since Go 1.13)
 to create a cancellable request.
-The previous behavior can be restored with the `httptransportcancelrequest=1` GODEBUG setting.
+The previous behavior can be restored with the `httptransportcancelrequest=1` `GODEBUG` setting.
 
 <!-- 6-stdlib/99-minor/net/http/79656.md -->
 <!-- go.dev/issue/79656 -->
@@ -466,9 +469,9 @@ For instance, initializing variables with valid URL string constants.
 
 <!-- go.dev/issue/83837 -->
 [`Value.Interface`](/pkg/reflect#Value.Interface),
-[`TypeAssert`](/pkg/reflect#TypeAssert`),
+[`TypeAssert`](/pkg/reflect#TypeAssert),
 and [`Value.Convert`](/pkg/reflect#Value.Convert) now panic for a
-type that contains [`runtime/cgo.Incomplete`](/pkg/reflect#runtime/cgo.Incomplete),
+type that contains [`runtime/cgo.Incomplete`](/pkg/runtime/cgo#Incomplete),
 such as a C struct type that is declared but not defined,
 and [`Value.CanInterface`](/pkg/reflect#Value.CanInterface) and
 [`Value.CanConvert`](/pkg/reflect#Value.CanConvert) report false.
@@ -531,18 +534,19 @@ for non-ASCII.)
 
 <!-- 6-stdlib/99-minor/sync/80645.md -->
 <!-- go.dev/issue/80645 -->
-The new [`Counter`](/pkg/sync#Counter) type is a sharded counter of int64, uint64, or float64
-values that is optimized for frequent concurrent calls to [`Counter.Add`](/pkg/sync#Counter.Add) and
-infrequent calls to [`Counter.Value`](/pkg/sync#Counter.Value). Updates are spread across per-processor
-shards, so Add remains fast even when many goroutines update the same counter,
-while Value sums the shards and takes time proportional to GOMAXPROCS.
-The zero value of a Counter is ready to use.
+The new [`Counter`](/pkg/sync#Counter) type is a sharded counter of `int64`, `uint64`, or `float64`
+values that is optimized for frequent concurrent updates ([`Add`](/pkg/sync#Counter.Add))
+and infrequent reads ([`Value`](/pkg/sync#Counter.Value)).
+Updates are spread across per-processor shards, so `Add` remains fast even when many goroutines update the same counter,
+while `Value` sums the shards and takes time proportional to `GOMAXPROCS`.
+The zero value of a `Counter` is ready to use.
 
 #### [`syscall`](/pkg/syscall/)
 
 <!-- 6-stdlib/99-minor/syscall/68595.md -->
-On Linux, [`SysProcAttr`](/pkg/syscall#SysProcAttr) now supports enforcement of Landlock policies
-and the `PR_SET_NO_NEW_PRIVS` flag for newly spawned subprocesses.
+On Linux, [`SysProcAttr`](/pkg/syscall#SysProcAttr) has new fields to support enforcement of Landlock policies
+(`UseLandlock`, `LandlockFD`, and `LandlockFlags`) and the `PR_SET_NO_NEW_PRIVS` flag
+for newly spawned subprocesses.
 
 <!-- 6-stdlib/99-minor/syscall/80415.md -->
 <!-- go.dev/issue/80415 -->
@@ -566,14 +570,14 @@ of the file, as required by [`io.ReaderAt`](/pkg/io#ReaderAt).
 #### [`testing/synctest`](/pkg/testing/synctest/)
 
 <!-- 6-stdlib/99-minor/testing/synctest/77320.md -->
-The new [`Subtest`](/pkg/testing/synctest#Subtest) convenience function combines [testing.(\*T).Run] and [`testing/synctest.Test`](/pkg/testing/synctest#Test).
+The new [`Subtest`](/pkg/testing/synctest#Subtest) convenience function combines [`testing.T.Run`](/pkg/testing#T.Run) and [`testing/synctest.Test`](/pkg/testing/synctest#Test).
 
 #### [`time`](/pkg/time/)
 
 <!-- 6-stdlib/99-minor/time/26032.md -->
 [`Parse`](/pkg/time#Parse) and [`ParseInLocation`](/pkg/time#ParseInLocation) now accept a numeric time zone abbreviation
-with minutes, such as "+0530", where the layout has a zone abbreviation
-(MST). A numeric abbreviation that the location does not define now gets
+with minutes, such as `"+0530"`, where the layout has a zone abbreviation
+(`MST`). A numeric abbreviation that the location does not define now gets
 the offset it denotes rather than a zero offset. Numeric abbreviations
 with three or more than four digits are no longer accepted.
 
@@ -587,11 +591,11 @@ made with [`Since`](/pkg/time#Since).
 
 ## Ports {#ports}
 
-### AIX
+### AIX {#aix}
 
 <!-- go.dev/issue/83648 -->
 
-The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked broken.
+The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked [broken](/wiki/PortingPolicy#broken-ports).
 See [issue 83648](/issue/83648) for details.
 
 ### WebAssembly {#wasm}
@@ -622,10 +626,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 54312](/issue/54312) (from RELNOTE comment in [CL 732420](/cl/732420))
 - `` go/doc: reconsider comment rewrites of `''` to `”` ``
 - `go/doc/comment: never rewrite into smart quotes`
-
-### TODO: accepted [proposal 60338](/issue/60338) (from RELNOTE comment in [CL 772400](/cl/772400))
-- `cmd/go: GO${GOARCH}=local (i.e., GOAMD64=local, GOARM=local, ...) to compile for local machine`
-- `internal/buildcfg: support GOAMD64=local`
 
 ### TODO: accepted [proposal 60630](/issue/60630) (from RELNOTE comment in [CL 846345](/cl/846345), RELNOTE comment in [CL 846365](/cl/846365), RELNOTE comment in [CL 848069](/cl/848069))
 - `golang.org/x/exp/collection/sorted: add Map/Set based on key order`
