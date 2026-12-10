@@ -821,6 +821,12 @@ made with [`Since`](/pkg/time#Since).
 The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked [broken](/wiki/PortingPolicy#broken-ports).
 See [issue 83648](/issue/83648) for details.
 
+### Darwin
+
+<!-- go.dev/issue/82086 -->
+
+Go 1.28 is the last release that will run on macOS 13 Ventura. Go 1.29 will require macOS 14 Sonoma or later.
+
 ### OpenBSD {#openbsd}
 
 <!-- go.dev/issue/59866 -->
