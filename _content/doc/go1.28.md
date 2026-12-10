@@ -45,6 +45,58 @@ string(97)      // invalid: 97 is not a rune constant
 
 ## Tools {#tools}
 
+### Changes to type export data {#exportdata}
+
+This release includes a major overhaul of type export data, which is
+the binary file format used to serialize the type information for a
+package. Export data enables separate compilation: it allows the
+compiler to emit just a summary of the API of a lower-level package
+then later use that summary when compiling a higher-level package that
+imports it.
+
+Historically, we have provided a measure of interoperation between the
+two different forms of export data produced by the compiler and by
+Go's standard library type checker `go/types`, whose export data could
+be read and written using the
+[`golang.org/x/tools/go/gcexportdata`](https://pkg.go.dev/golang.org/x/tools/go/gcexportdata)
+package.
+However, this compatibility imposed a major drag on compiler developers.
+This release [decouples](/issue/69491) the two formats so that the compiler's
+("unified") format is internal, produced and consumed only by
+the compiler, using an unstable protocol that allows it to be easily
+changed by compiler developers at any time.
+The `gcexportdata` package will no longer be able to read this format.
+
+The standard library includes a new package,
+[`go/types/exportdata`](/pkg/go/types/exportdata), which provides
+functions to encode and decode
+[`types.Package`](/pkg/go/types#Package) data structures in the
+stable, versioned ("indexed") format. (The standard library previously
+provided the ability to decode this format via the largely deprecated
+[`go/importer`](/pkg/go/importer) package; the ability to encode is new.)
+All our public interfaces use this format.
+The `go list -export` command, which writes and reports the location
+of a file of export data for each listed package, uses this format.
+So too does the the standard `go/importer` package,
+and the `golang.org/x/tools/go/gcexportdata` package
+(though neither of these should be used in new code).
+
+The `go/types/exportdata` package also exposes the first public
+interface for writing export data in "shallow" form, which may be more
+efficient for interactive-latency applications such as gopls; see the
+package documentation for details. And it encodes source positions
+losslessly; previously, line numbers were preserved, but both column
+numbers and the effects of [`//line` directives](/wiki/Comments#line)
+were not.
+
+<!-- strictly orthogonal, but thematically related: -->
+In addition, the `go` command and the compiler employ an optimization
+called "[early export](/issue/15734)" to reduce the latency on
+the critical path of the build: as soon as the compiler has finished
+type checking, it writes the export data and notifies the build
+system, which unblocks the next downstream compilation without waiting
+for the compiler to finish its main task of generating object code.
+
 ### Go command {#go-command}
 
 <!-- go.dev/issue/81250 -->
@@ -201,6 +253,8 @@ from source. The encoding may be "deep", describing all objects
 reachable from the package's API, or "shallow", describing only the
 package's own objects.
 This package may be used to decode the files produced by `go list -export`.
+
+See the [Type export data](#exportdata) section for an overview.
 
 ### Minor changes to the library {#minor_library_changes}
 
