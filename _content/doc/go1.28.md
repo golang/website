@@ -116,6 +116,12 @@ ML-DSA-44 signature in addition to the existing Ed25519 signature. Setting
 (`GOSUMDB=sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8`)
 restores the previous behavior.
 
+#### `go doc`
+
+<!-- go.dev/issue/54312 -->
+`go doc` no longer rewrites ASCII quote sequences (`''`, `` `` ``) in doc
+comments into Unicode smart quotes.
+
 #### `go fix`
 
 The `go fix` command contains several new analyzers:
@@ -141,6 +147,12 @@ are rejected by the compiler in files whose Go version is go1.28 or later.
 
 The existing `omitzero` analyzer was removed because it deletes `omitempty` tags, which
 were ignored in `encoding/json` but are read in `encoding/json/v2`.
+
+### Gofmt {#gofmt}
+
+<!-- go.dev/issue/76975 -->
+`gofmt` and `go fmt` no longer rewrite ASCII quote sequences (`''`, `` `` ``) in doc
+comments into Unicode smart quotes.
 
 ### Vet {#vet}
 
@@ -424,6 +436,19 @@ The [`ArchChar`](/pkg/go/build#ArchChar) function is deprecated, as it no longer
 
 <!-- 6-stdlib/99-minor/go/doc/80118.md -->
 The new [`Deprecated`](/pkg/go/doc#Deprecated) function reports the deprecation notice in a doc comment, if any.
+
+#### [`go/doc/comment`](/pkg/go/doc/comment/)
+
+<!-- go.dev/issue/54312 -->
+<!-- go.dev/issue/76975 -->
+Doc comment parsing no longer rewrites ASCII quote sequences (`''`, `` `` ``)
+into Unicode smart quotes.
+
+#### [`go/format`](/pkg/go/format/)
+
+<!-- go.dev/issue/76975 -->
+Formatting Go source code no longer rewrites ASCII quote sequences (`''`,
+`` `` ``) in doc comments into Unicode smart quotes.
 
 #### [`go/parser`](/pkg/go/parser/)
 
@@ -777,12 +802,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `cmd/internal/obj/riscv: use compressed branch instructions`
 - `cmd/internal/obj/riscv: compress function returns`
 - `cmd/internal/obj/riscv: compress jumps with known immediates`
-
-### TODO: accepted [proposal 76975](/issue/76975) (from RELNOTE comment in [CL 732420](/cl/732420), RELNOTE comment in [CL 801520](/cl/801520)), accepted [proposal 54312](/issue/54312) (from RELNOTE comment in [CL 732420](/cl/732420))
-- `` go/doc: reconsider comment rewrites of `''` to `”` ``
-- `cmd/gofmt: don't rewrite into smart quotes`
-- `go/doc/comment: never rewrite into smart quotes`
-- `/internal/godoc/dochtml/internal/render: fix tests`
 
 ### TODO: accepted [proposal 78902](/issue/78902) (from RELNOTE comment in [CL 801681](/cl/801681), RELNOTE comment in [CL 819140](/cl/819140))
 - `simd: architecture and vector-size agnostic SIMD intrinsics under a GOEXPERIMENT`
