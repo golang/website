@@ -404,6 +404,12 @@ that cannot be replaced.
 The new [`FMA32`](/pkg/math#FMA32) function computes `x*y + z` for `float32` values with only one
 rounding. It uses a hardware fused multiply-add instruction where available.
 
+#### [`mime/multipart`](/pkg/mime/multipart/)
+
+<!-- go.dev/issue/82173 -->
+The new [`Reader.ReadFormWithLimits`](/pkg/mime/multipart#Reader.ReadFormWithLimits)
+method permits specifying additional limits on the memory and disk usage of parsed forms.
+
 #### [`net`](/pkg/net/)
 
 <!-- 6-stdlib/99-minor/net/29678.md -->
@@ -457,6 +463,42 @@ the connection has nothing to do, restarting it on demand. This
 reduces memory usage for servers with many idle connections or many
 handlers idling mid-response (such as long polls).
 
+<!-- go.dev/issue/82173 -->
+[`Server`](/pkg/net/http#Server) now permits setting limits on the size of parsed data.
+These limits apply to all [`Request`](/pkg/net/http#Request)s originating from the server.
+
+  - [`Server.QueryLimits`](/pkg/net/http#Server.QueryLimits) limits URL query parameters.
+  - [`Server.PostFormLimits`](/pkg/net/http#Server.PostFormLimits) limits `application/x-www-form-urlencoded` forms (post forms).
+  - [`Server.MultipartFormLimits`](/pkg/net/http#Server.MultipartFormLimits) limits `multipart/form-data` forms (multipart forms).
+
+The existing [`Request.ParseForm`](/pkg/net/http#Request.ParseForm) and
+[`Request.FormValue`](/pkg/net/http#Request.FormValue) methods
+blend URL query parameters, post form values, and multipart forms.
+[`Request`](/pkg/net/http#Request) now provides ways to parse and access
+URL query parameters and form data distinctly:
+
+  - The new [`Request.Query`](/pkg/net/http#Request.Query) field contains URL query parameters,
+    and the existing [`Request.PostForm`](/pkg/net/http#Request.PostForm) field contains form values.
+  - The new [`Request.QueryValue`](/pkg/net/http#Request.QueryValue) method returns a named URL query parameter,
+    and the existing [`Request.PostFormValue`](/pkg/net/http#Request.PostFormValue) method returns a named form value.
+  - The new [`Request.ParseQuery`](/pkg/net/http#Request.ParseQuery) method parses URL query parameters.
+  - The new [`Request.ParsePostForm`](/pkg/net/http#Request.ParsePostForm) method parses form values.
+
+The new [`Server.DisableImplicitMultipartForm`](/pkg/net/http#Server.DisableImplicitMultipartForm)
+field permits clearly distinguishing between post forms and multipart forms.
+When set, [`Request`](/pkg/net/http#Request)s originating from a server will only parse
+multipart forms in methods which explicitly operate on multipart forms.
+In particular, [`Request.FormValue`](/pkg/net/http#Request.FormValue) and
+[`Request.PostFormValue`](/pkg/net/http#Request.PostFormValue) will not parse multipart forms,
+and multipart form parsing will not populate [`Request.PostForm`](/pkg/net/http#Request.PostForm).
+
+In addition, new [`Request`](/pkg/net/http#Request) methods permit limiting the size of parsed data
+(superseding the server limits when present):
+
+  - [`Request.ParseQueryWithLimits`](/pkg/net/http#Request.ParseQueryWithLimits)
+  - [`Request.ParsePostFormWithLimits`](/pkg/net/http#Request.ParsePostFormWithLimits)
+  - [`Request.ParseMultipartFormWithLimits`](/pkg/net/http#Request.ParseMultipartFormWithLimits)
+
 <!-- 6-stdlib/99-minor/net/http/82272.md -->
 <!-- go.dev/issue/82272 -->
 
@@ -480,6 +522,10 @@ The new [`MustParse`](/pkg/net/url#MustParse) function returns the parsed [`URL`
 or panics on error.
 It can simplify some common uses of [`Parse`](/pkg/net/url#Parse).
 For instance, initializing variables with valid URL string constants.
+
+<!-- go.dev/issue/82173 -->
+The new [`ParseQueryWithLimits`](/pkg/net/url#ParseQueryWithLimits) function permits
+specifying a limit on the number of parsed query values.
 
 #### [`reflect`](/pkg/reflect/)
 
