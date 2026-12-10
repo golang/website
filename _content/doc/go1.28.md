@@ -636,11 +636,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `crypto/dsa: deprecate and remove from crypto/x509 and x/crypto/ssh`
 - `ssh: remove DSA support`
 
-### TODO: accepted [proposal 61236](/issue/61236) (from RELNOTE comment in [CL 790320](/cl/790320), RELNOTE comment in [CL 790321](/cl/790321))
-- `sync/atomic: add Uint64Pair`
-- `cmd/compile: add align128 compiler marker for 128-bit struct alignment`
-- `cmd/internal/obj/arm64: add CASPA/CASPAL/CASPL pair atomic instructions`
-
 ### TODO: accepted [proposal 61839](/issue/61839) (from RELNOTE comment in [CL 852145](/cl/852145))
 - `testing: report non-zero exit status in -json output`
 - `cmd/test2json: report non-zero exit status in JSON output`
@@ -653,15 +648,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `all: standardize -help behavior in go project tools`
 - `cmd/go: print flags in -h / -help`
 
-### TODO: accepted [proposal 63999](/issue/63999) (from RELNOTE comment in [CL 802980](/cl/802980))
-- `sync/atomic: add Max/Min operators`
-- `cmd/internal/obj/arm64: add LDSMAX, LDSMIN, LDUMAX, LDUMIN instructions`
-
-### TODO: accepted [proposal 70638](/issue/70638) (from RELNOTE comment in [CL 798580](/cl/798580), RELNOTE comment in [CL 801000](/cl/801000))
-- `go/types: add Info.ImplicitConversions mapping`
-- `gopls/internal/analysis/ptrtoerror: detect inconsistent use of E/*E as error`
-- `gopls/internal/analysis/ptrtoerror: support type assert and instances`
-
 ### TODO: accepted [proposal 71105](/issue/71105) (from RELNOTE comment in [CL 805300](/cl/805300), RELNOTE comment in [CL 807460](/cl/807460), RELNOTE comment in [CL 807461](/cl/807461))
 - `cmd/compile: change GORISCV64=rva20u64 to include compressed instructions`
 - `cmd/internal/obj/riscv: use compressed branch instructions`
@@ -673,10 +659,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 - `cmd/gofmt: don't rewrite into smart quotes`
 - `go/doc/comment: never rewrite into smart quotes`
 - `/internal/godoc/dochtml/internal/render: fix tests`
-
-### TODO: accepted [proposal 78387](/issue/78387) (from RELNOTE comment in [CL 816700](/cl/816700))
-- `` cmd/go: disallow `go list ...` in module mode ``
-- `gopls/internal/test/marker: do not use go list ... in module mode`
 
 ### TODO: accepted [proposal 78902](/issue/78902) (from RELNOTE comment in [CL 801681](/cl/801681), RELNOTE comment in [CL 819140](/cl/819140))
 - `simd: architecture and vector-size agnostic SIMD intrinsics under a GOEXPERIMENT`
