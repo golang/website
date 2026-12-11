@@ -116,6 +116,32 @@ ML-DSA-44 signature in addition to the existing Ed25519 signature. Setting
 (`GOSUMDB=sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8`)
 restores the previous behavior.
 
+#### `go fix`
+
+The `go fix` command contains several new analyzers:
+
+- [`importcomment`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize#hdr-Analyzer_importcomment) removes comments after `package` declarations
+that provide the complete import path; they have been obsolete since Go 1.11 introduced modules.
+
+- [`reflecttypeassert`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize#hdr-Analyzer_reflecttypeassert) suggests replacing two-valued type assertions on the
+result of `(reflect.Value).Interface` (`x, ok := v.Interface().(T)`) with
+`reflect.TypeAssert[T]​(v)`, added in Go 1.25, which avoids allocating the
+intermediate interface value.
+
+- [`slicesclip`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize#hdr-Analyzer_slicesclip) suggests replacing full slice expressions of the
+form `x[:len(x):len(x)]`, which clip a slice's capacity to its length,
+with the equivalent and more readable `slices.Clip(x)`, added in Go 1.21.
+
+- [`stringintconv`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/stringintconv) suggests replacing conversions of the form `string(x)`, where
+`x` is an integer type other than rune or byte, with an equivalent form:
+`string(rune(x))`, or `fmt.Sprintf("%c", x)`. As of Go 1.28, such conversions
+are rejected by the compiler in files whose Go version is go1.28 or later.
+
+<!-- go.dev/issue/83236 -->
+
+The existing `omitzero` analyzer was removed because it deletes `omitempty` tags, which
+were ignored in `encoding/json` but are read in `encoding/json/v2`.
+
 ### Vet {#vet}
 
 <!-- go.dev/issue/17747 -->
