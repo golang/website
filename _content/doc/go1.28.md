@@ -129,6 +129,25 @@ This can be disabled by setting `GOEXPERIMENT=notrimbuildcache`.
 Passing `-h` or `-help` to a `go` subcommand now prints the command's flags and
 their descriptions.
 
+
+### Cgo {#cgo}
+
+<!-- go.dev/issue/81662 -->
+Go 1.28 introduces a new experimental mechanism for Go to inter-operate with
+C libraries, which can be enabled by setting `CGO_ENABLED=bindings` or `CGO_ENABLED=1`.
+Using this mechanism, a Go package without other C code to call into a pre-compiled C library
+without the need for a C toolchain at Go build time. Please try this new mode if it
+is suitable for your cgo use cases.
+The experimental binding definitions and [`runtime/cgo`](/pkg/runtime/cgo) changes
+are subject to change in the future.
+
+To support this feature, the `runtime/cgo` package has been written so that it
+also can be built without a C toolchain, and so that a full build in the experimental
+`cgobindings` mode can be done without a C toolchain. (`runtime/cgo` still
+requires a C toolchain when built with C sanitizers, but not when built with the Go
+race detector). Please file an issue if you notice any regressions with this new
+implementation. You may set `GOEXPERIMENT=noruntimecgopurego` to disable it.
+
 ### `go test`: workspace-defined vet checks {#vetfiles}
 
 <!-- go.dev/issue/82690, go.dev/issue/82464 -->
@@ -871,8 +890,3 @@ See [issue 81963](/issue/81963) for details and to provide feedback.
 Special thanks to Ezra Cooper at the University of Edinburgh for
 contributing to the design and implementation of this work.
 
-## TODO
-
-### TODO: accepted [proposal 81662](/issue/81662) (from RELNOTE comment in [CL 832864](/cl/832864))
-- `cmd/cgo: add cgo without a C toolchain as a GOEXPERIMENT`
-- `internal/goexperiment: add cgobindings experiment`
