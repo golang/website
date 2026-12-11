@@ -651,6 +651,12 @@ New [`Regexp.All`](/pkg/regexp#Regexp.All), [`Regexp.AllIndex`](/pkg/regexp#Rege
 The new [`Regexp.SplitSeq`](/pkg/regexp#Regexp.SplitSeq) method iterates over the results of splitting the input with the
 regular expression.
 
+#### [`runtime/secret`](/pkg/runtime/secret/)
+
+<!-- go.dev/issue/21865 -->
+The experimental [`runtime/secret`](/pkg/runtime/secret) package (enabled with
+`GOEXPERIMENT=runtimesecret`) now supports `linux/loong64`.
+
 #### [`simd`](/pkg/simd/)
 
 <!-- 6-stdlib/99-minor/simd/83009.md -->
@@ -750,6 +756,11 @@ made with [`Since`](/pkg/time#Since).
 The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked [broken](/wiki/PortingPolicy#broken-ports).
 See [issue 83648](/issue/83648) for details.
 
+### OpenBSD {#openbsd}
+
+<!-- go.dev/issue/59866 -->
+The `openbsd/amd64` port now supports the PIE build mode (`-buildmode=pie`).
+
 ### WebAssembly {#wasm}
 
 <!-- go.dev/issue/63131 -->
@@ -758,10 +769,6 @@ A fully 32-bit implementation of the WebAssembly port has been added under `GOAR
 Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the linear memory.
 
 ## TODO
-
-### TODO: accepted [proposal 21865](/issue/21865) (from RELNOTE comment in [CL 762120](/cl/762120))
-- `runtime/secret: add new package`
-- `runtime/secret: enable secret support on loong64`
 
 ### TODO: accepted [proposal 40337](/issue/40337) (from RELNOTE comment in [CL 848607](/cl/848607))
 - `crypto/dsa: deprecate and remove from crypto/x509 and x/crypto/ssh`
