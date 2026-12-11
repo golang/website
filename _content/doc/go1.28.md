@@ -287,6 +287,31 @@ This package may be used to decode the files produced by `go list -export`.
 
 See the [Type export data](#exportdata) section for an overview.
 
+### TLS certificate revocation checking with UPKI {#upki}
+
+<!-- go.dev/issue/82402 -->
+
+[`crypto/tls`](/pkg/crypto/tls/) clients now check end-entity server certificates
+against a local [UPKI revocation cache](https://c2sp.org/upki-revocation).
+If the cache reports a certificate as revoked, the handshake fails with a
+[`CertificateVerificationError`](/pkg/crypto/tls#CertificateVerificationError)
+wrapping [`ErrUPKIRevoked`](/pkg/crypto/tls#ErrUPKIRevoked).
+
+Programs targeting Go 1.28 or later automatically look for a
+[user cache and then a system cache](/pkg/crypto/tls#UPKIRevocationConfig.Directory).
+A system component such as [rustls/upki](https://github.com/rustls/upki) is
+necessary to populate and maintain this cache. This may be provided by your
+operating system, or installed as a user. The [`GODEBUG` setting](/doc/godebug)
+`tlsupki=0` disables automatic discovery. Programs targeting Go 1.27 or earlier
+can opt in with `tlsupki=1`.
+
+By default, verification proceeds if no cache is found, if the cache has no
+information about the certificate, or if the certificate has no embedded
+Signed Certificate Timestamps (SCTs). The new
+[`Config.UPKIRevocation`](/pkg/crypto/tls#Config.UPKIRevocation)
+field lets applications configure an explicit cache directory, change how
+inconclusive checks are handled, or disable checking entirely.
+
 ### Minor changes to the library {#minor_library_changes}
 
 #### [`crypto/ecdsa`](/pkg/crypto/ecdsa/)
@@ -305,41 +330,6 @@ The `signature_algorithms_cert` extension is no longer sent, because some
 middleboxes reject it when it includes ML-DSA. As a result, support for SHA-1
 signatures in certificates is no longer advertised by default. The extension
 can be re-enabled, without ML-DSA, with the `tlssigalgscert=1` `GODEBUG` option.
-
-<!-- 6-stdlib/99-minor/crypto/tls/82402.md -->
-Clients now check server certificates against a local
-[UPKI revocation cache](https://c2sp.org/upki-revocation) and reject
-certificates the cache reports as revoked. For programs targeting Go 1.28
-or later, checking is on by default whenever a cache is found, so a
-program's behavior can change when its host
-starts running a cache updater such as `upki fetch`, which some operating
-system distributions ship. The cache is looked for in the user cache
-directory and then the system cache directory: `~/.cache/upki/revocation`
-and `/var/cache/upki/revocation` on Linux and other Unix systems,
-`~/Library/Caches/dev.rustls.upki/revocation` and
-`/Library/Caches/dev.rustls.upki/revocation` on macOS, and
-`%LocalAppData%\rustls\upki\cache\revocation` and
-`%ProgramData%\rustls\upki\cache\revocation` on Windows. Certificates the
-cache has no information about, and certificates without embedded Signed
-Certificate Timestamps, are accepted. Revocation lookups require a cache
-and a certificate chain verified by the TLS client. This includes the ECH
-public-name certificate when ECH is rejected and
-[`Config.EncryptedClientHelloRejectionVerify`](/pkg/crypto/tls#Config.EncryptedClientHelloRejectionVerify) is nil, even when
-[`Config.InsecureSkipVerify`](/pkg/crypto/tls#Config.InsecureSkipVerify) is set.
-
-The new [`Config.UPKIRevocation`](/pkg/crypto/tls#Config.UPKIRevocation) field, of type [`UPKIRevocationConfig`](/pkg/crypto/tls#UPKIRevocationConfig),
-selects a cache directory explicitly, adjusts the policy for inconclusive
-checks, or opts out with its `Disabled` field. Automatic discovery skips
-missing or inaccessible cache paths. Applications can set
-[`UPKIRevocationConfig.MissingData`](/pkg/crypto/tls#UPKIRevocationConfig.MissingData) to [`UPKIRevocationPolicyReject`](/pkg/crypto/tls#UPKIRevocationPolicyReject) to require
-an available index for lookups, or to [`UPKIRevocationPolicyAllow`](/pkg/crypto/tls#UPKIRevocationPolicyAllow) to tolerate
-an unavailable index in an explicitly configured cache. A malformed embedded
-SCT extension causes verification to fail when a cache is explicitly
-configured or found during discovery. A revoked certificate is
-reported as a [`CertificateVerificationError`](/pkg/crypto/tls#CertificateVerificationError) wrapping [`ErrUPKIRevoked`](/pkg/crypto/tls#ErrUPKIRevoked).
-The [`GODEBUG` setting](/doc/godebug) `tlsupki=0` disables checking with
-the platform-default cache. Programs targeting Go 1.27 or earlier use this
-setting by default and can opt in with `tlsupki=1`.
 
 #### [`crypto/x509`](/pkg/crypto/x509/)
 
