@@ -171,6 +171,13 @@ The [`printf`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/printf)
 analyzer now reports formatting a pointer or channel value with `%d`
 (for files targeting Go 1.27 or later).
 
+### Test2json {#test2json}
+
+<!-- go.dev/issue/61839 -->
+When invoked with a command (`go tool test2json cmd...`), `test2json` now
+synthesizes an `"output"` JSON event if the command exits with a non-zero
+status, matching the output of `go test -json`.
+
 ## Runtime {#runtime}
 
 ### Process memory profile {#procmem-profile}
@@ -784,10 +791,6 @@ A fully 32-bit implementation of the WebAssembly port has been added under `GOAR
 Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the linear memory.
 
 ## TODO
-
-### TODO: accepted [proposal 61839](/issue/61839) (from RELNOTE comment in [CL 852145](/cl/852145))
-- `testing: report non-zero exit status in -json output`
-- `cmd/test2json: report non-zero exit status in JSON output`
 
 ### TODO: accepted [proposal 63659](/issue/63659) (from RELNOTE comment in [CL 802680](/cl/802680))
 - `all: standardize -help behavior in go project tools`
