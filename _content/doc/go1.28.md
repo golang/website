@@ -154,6 +154,39 @@ were ignored in `encoding/json` but are read in `encoding/json/v2`.
 `gofmt` and `go fmt` no longer rewrite ASCII quote sequences (`''`, `` `` ``) in doc
 comments into Unicode smart quotes.
 
+#### Running workspace-defined vet checks in `go test` {#vetfiles}
+
+<!-- go.dev/issue/82690, go.dev/issue/82464 -->
+This release includes an early preview of a feature planned for Go
+1.29 that allows Go projects to customize the set of [analyzers](#analysis) that
+`go test` should run on each package, in addition to the usual set.
+When `GOEXPERIMENT=vetfiles` is enabled, the `go` command reads an
+optional `go.vet` file in each directory that specifies which
+analyzers `go test` should run.
+Consider this example from the root directory of the hypothetical
+`example.com/db` module, which provides a database:
+```
+// Analyzers for the database.
+enable ./...     example.com/db/internal/check.Housekeeping[*]
+enable importers example.com/db/internal/check.SQLQuery
+```
+The first declaration causes the entire
+`Housekeeping` suite of analyzers to be run over all packages of the
+`example.com/db` module; these analyzers help enforce internal
+invariants of the database itself.
+The second declaration causes the `SQLQuery` analyzer to run over all
+packages that transitively import the `example.com/db` package. This
+allows the maintainers of the database to point out mistakes in their
+clients' use of the database's SQL query interface, in much the same
+way as `go vet` points out mistakes in calls to the `fmt.Printf`
+function.
+
+<!-- TODO(adonovan): update this to a permanent URL. -->
+<!-- TODO(adonovan): link to the blog post, when I've written it. -->
+For more information, read the proposed
+[design](https://go.googlesource.com/proposal/+/refs/changes/01/859301/6/design/82464-go-test-analyzers.md).
+We welcome your feedback.
+
 ### Vet {#vet}
 
 <!-- go.dev/issue/17747 -->
@@ -414,7 +447,7 @@ The new [`FlagSet.All`](/pkg/flag#FlagSet.All) method returns an iterator over a
 the function [`All`](/pkg/flag#All) does the same for the global [`CommandLine`](/pkg/flag#CommandLine) flag set.
 The new [`Flag.IsSet`](/pkg/flag#Flag.IsSet) field indicates whether the flag has been set.
 
-#### [`go/analysis`](/pkg/go/analysis/)
+#### [`go/analysis`](/pkg/go/analysis/) {#analysis}
 
 <!-- 6-stdlib/99-minor/go/analysis/82465.md -->
 <!-- go.dev/issue/82465 -->
@@ -426,13 +459,11 @@ The new [`go/analysis`](/pkg/go/analysis) package declares the types, such as [`
 [`Pass`](/pkg/go/analysis#Pass), and [`Diagnostic`](/pkg/go/analysis#Diagnostic), that define the interface between analysis
 drivers (such as `cmd/vet`, `gopls`, and `staticcheck`), and specific
 analyzers (sometimes called checks or linters).
-Aside from the package name, the actual API is identical.
+Aside from the package path, the actual API is identical.
 
-<!-- go.dev/issue/82690, go.dev/issue/82464
-
-     TODO: I will expand this into a whole section of the
-     release notes when the #82464 work lands. --adonovan
--->
+Publishing these interfaces in the standard library is a necessary
+step towards [running workspace-defined vet checks in `go test`](#vetfiles),
+described above.
 
 #### [`go/build`](/pkg/go/build/)
 
