@@ -785,10 +785,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 
 ## TODO
 
-### TODO: accepted [proposal 40337](/issue/40337) (from RELNOTE comment in [CL 848607](/cl/848607))
-- `crypto/dsa: deprecate and remove from crypto/x509 and x/crypto/ssh`
-- `ssh: remove DSA support`
-
 ### TODO: accepted [proposal 61839](/issue/61839) (from RELNOTE comment in [CL 852145](/cl/852145))
 - `testing: report non-zero exit status in -json output`
 - `cmd/test2json: report non-zero exit status in JSON output`
@@ -796,29 +792,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 63659](/issue/63659) (from RELNOTE comment in [CL 802680](/cl/802680))
 - `all: standardize -help behavior in go project tools`
 - `cmd/go: print flags in -h / -help`
-
-### TODO: accepted [proposal 71105](/issue/71105) (from RELNOTE comment in [CL 805300](/cl/805300), RELNOTE comment in [CL 807460](/cl/807460), RELNOTE comment in [CL 807461](/cl/807461))
-- `cmd/compile: change GORISCV64=rva20u64 to include compressed instructions`
-- `cmd/internal/obj/riscv: use compressed branch instructions`
-- `cmd/internal/obj/riscv: compress function returns`
-- `cmd/internal/obj/riscv: compress jumps with known immediates`
-
-### TODO: accepted [proposal 78902](/issue/78902) (from RELNOTE comment in [CL 801681](/cl/801681), RELNOTE comment in [CL 819140](/cl/819140))
-- `simd: architecture and vector-size agnostic SIMD intrinsics under a GOEXPERIMENT`
-- `internal/cpu: detect RISC-V VLENB when the vector extension is available`
-- `simd, simd/archsimd: correct package documentation`
-
-### TODO: accepted [proposal 79427](/issue/79427) (from RELNOTE comment in [CL 805500](/cl/805500), RELNOTE comment in [CL 824004](/cl/824004), RELNOTE comment in [CL 826624](/cl/826624), RELNOTE comment in [CL 826645](/cl/826645), RELNOTE comment in [CL 829444](/cl/829444), RELNOTE comment in [CL 852225](/cl/852225), RELNOTE comment in [CL 861988](/cl/861988), RELNOTE comment in [CL 863174](/cl/863174), RELNOTE comment in [CL 866671](/cl/866671))
-- `cmd/compile,cmd/go: decouple export data formats used by compiler and x/tools`
-- `cmd/export: implement a simple cmd/export tool`
-- `go/analysis/unitchecker: export type information`
-- `go/analysis/unitchecker: remove export data framing`
-- `go/gcexportdata: update package docs + minor tweaks`
-- `go/gcexportdata: restrict transitive dependencies`
-- `go/gcexportdata: clarify which export files require NewReader`
-- `internal/gcimporter: break dependency on objectpath`
-- `internal/gcimporter: move legacy code to gcexportdata`
-- `{std,cmd}/vendor: update x/tools to 1257c91`
 
 ### TODO: accepted [proposal 81662](/issue/81662) (from RELNOTE comment in [CL 832864](/cl/832864))
 - `cmd/cgo: add cgo without a C toolchain as a GOEXPERIMENT`
