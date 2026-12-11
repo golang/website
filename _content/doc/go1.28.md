@@ -154,6 +154,11 @@ The [`sqlrowserr`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/sqlr
 analyzer performs a similar check for loops around [`sql.Rows.Next`](/pkg/database/sql#Rows.Next),
 so that iteration errors are correctly distinguished from a smaller result.
 
+<!-- go.dev/issue/62595 -->
+The [`printf`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/printf)
+analyzer now reports formatting a pointer or channel value with `%d`
+(for files targeting Go 1.27 or later).
+
 ## Runtime {#runtime}
 
 ### Process memory profile {#procmem-profile}
@@ -765,10 +770,6 @@ Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the 
 ### TODO: accepted [proposal 61839](/issue/61839) (from RELNOTE comment in [CL 852145](/cl/852145))
 - `testing: report non-zero exit status in -json output`
 - `cmd/test2json: report non-zero exit status in JSON output`
-
-### TODO: accepted [proposal 62595](/issue/62595) (from RELNOTE comment in [CL 797320](/cl/797320))
-- `go/analysis/passes/printf: disallow %d formatting of pointers`
-- `go/analysis/passes/printf: reject %d of pointer or chan`
 
 ### TODO: accepted [proposal 63659](/issue/63659) (from RELNOTE comment in [CL 802680](/cl/802680))
 - `all: standardize -help behavior in go project tools`
