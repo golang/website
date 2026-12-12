@@ -116,6 +116,19 @@ ML-DSA-44 signature in addition to the existing Ed25519 signature. Setting
 (`GOSUMDB=sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8`)
 restores the previous behavior.
 
+<!-- go.dev/issue/29561 -->
+<!-- go.dev/issue/81830 -->
+The `go` command now trims the build cache more promptly when triggered by size
+growth, removing entries that have not been reused, in addition to the existing
+time-based trimming.
+On Linux, the `go` command now does a best effort detection of a nearly full disk
+to trigger trimming the cache and skip caching new object files.
+This can be disabled by setting `GOEXPERIMENT=notrimbuildcache`.
+
+<!-- go.dev/issue/63659 -->
+Passing `-h` or `-help` to a `go` subcommand now prints the command's flags and
+their descriptions.
+
 ### `go test`: workspace-defined vet checks {#vetfiles}
 
 <!-- go.dev/issue/82690, go.dev/issue/82464 -->
@@ -859,10 +872,6 @@ Special thanks to Ezra Cooper at the University of Edinburgh for
 contributing to the design and implementation of this work.
 
 ## TODO
-
-### TODO: accepted [proposal 63659](/issue/63659) (from RELNOTE comment in [CL 802680](/cl/802680))
-- `all: standardize -help behavior in go project tools`
-- `cmd/go: print flags in -h / -help`
 
 ### TODO: accepted [proposal 81662](/issue/81662) (from RELNOTE comment in [CL 832864](/cl/832864))
 - `cmd/cgo: add cgo without a C toolchain as a GOEXPERIMENT`
