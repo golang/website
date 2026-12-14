@@ -8,8 +8,7 @@ tags:
 - AI
 - contribution
 - policy
-summary:
-- Expectations of and policy for LLM-generated contributions to Go.
+summary: Expectations of and policy for LLM-generated contributions to Go.
 ---
 
 Sometime in early 2026, publicly available generative AI systems became much more capable of producing working code. Over the course of this year, these systems have continued to improve significantly. Today, large language models (LLMs) with reasoning capabilities and sophisticated agentic harnesses analyze, debug, and generate code at the level of experts in the field. LLMs have become a powerful tool in the hands of responsible and experienced developers.
