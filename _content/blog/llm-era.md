@@ -52,7 +52,7 @@ The last requirement serves as a simple *backstop*: it is difficult to write a c
 
 If a contribution does not meet these expectations, maintainers may close it without review. If a user repeatedly violates this policy, we may ban that user from contributing.
 
-We're also exploring technical approaches to helping contributors follow this policy, including an `AGENTS.md` for the project to explain the project expectations directly to LLMs, and self-attestation that new contributors are following the policy when they submit CLs. Other open-source projects have similar rules; for instance, see Flutter's [AI contribution policy](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.ai.md), the [LLVM AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html), and the [Bytecode Alliance AI Tool Use Policy](https://github.com/bytecodealliance/governance/blob/main/AI_TOOL_POLICY.md).
+We're also exploring technical approaches to helping contributors follow this policy, including an `AGENTS.md` for the project to explain the project expectations directly to LLMs, and self-attestation that new contributors are following the policy when they submit CLs. Other open-source projects have similar rules; for instance, see Flutter's [AI contribution policies](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.ai.md), the [LLVM AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html), and the [Bytecode Alliance AI Tool Use Policy](https://github.com/bytecodealliance/governance/blob/main/AI_TOOL_POLICY.md).
 
 The gist is that we encourage each contributor to do their best before requesting a review or posting on an issue. It's fine to send a rough code change but it should be clearly marked as such ("WIP", "unreviewed LLM draft") or be part of a question ("I got stuck here, how do you suggest I proceed?"). Consider your reputation at stake.
 
@@ -60,6 +60,6 @@ Today we have human reviewers and we expect human contributors on the other side
 
 Finally, these new contributor expectations are just our current answer to the new challenges posed by LLMs. Given their rapid progress, it is quite likely that we'll need to revisit our stance soon. We'll address that situation when the time comes.
 
-## Footnotes
+### Footnotes
 
 <sup>1</sup> Contributions via GitHub PRs or from individuals who have 0 landed CLs in the previous six month window.
