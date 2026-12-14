@@ -17,7 +17,7 @@ Sometime in early 2026, publicly available generative AI systems became much mor
 
 But LLMs can also be a source of tremendous toil. An LLM's output is limited only by the imagination of its users and the cost of tokens. Open source projects everywhere are facing a growing imbalance between contributors and maintainers, with vast amounts of LLM-generated contributions significantly increasing the workload for maintainers who are tasked with ensuring consistency of architecture and vision, and who are responsible for maintaining the code into the future.
 
-The Go project is no exception. Total CLs (Change Lists, Go's equivalent of pull requests) to the project have more than doubled over the past three months relative to the same time last year, and the rate is accelerating. “Casual” contributions[^1] have tripled, while their rate of successfully landing has halved to only 30%. LLMs have removed the barrier to entry: now anybody with an interest and an internet connection can produce a plausible LLM-generated contribution without having any background in or understanding of the project that they are contributing to. Now that contributing is cheap, the primary value of a contribution has shifted dramatically from the *what* (anybody can summon an LLM) to the *why* (is this contribution worthwhile). Judgment is more critical than ever.
+The Go project is no exception. Total CLs (Change Lists, Go's equivalent of pull requests) to the project have more than doubled over the past three months relative to the same time last year, and the rate is accelerating. “Casual” contributions[<sup>1</sup>](#footnotes) have tripled, while their rate of successfully landing has halved to only 30%. LLMs have removed the barrier to entry: now anybody with an interest and an internet connection can produce a plausible LLM-generated contribution without having any background in or understanding of the project that they are contributing to. Now that contributing is cheap, the primary value of a contribution has shifted dramatically from the *what* (anybody can summon an LLM) to the *why* (is this contribution worthwhile). Judgment is more critical than ever.
 
 ## Why human review matters
 
@@ -52,7 +52,7 @@ The last requirement serves as a simple *backstop*: it is difficult to write a c
 
 If a contribution does not meet these expectations, maintainers may close it without review. If a user repeatedly violates this policy, we may ban that user from contributing.
 
-We're also exploring technical approaches to helping contributors follow this policy, including an `AGENTS.md` for the project to explain the project expectations directly to LLMs, and self-attestation that new contributors are following the policy when they submit CLs. Other open-source projects have similar rules; for instance, see Flutter's [AI contribution guidelines](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.ai.md), the [LLVM AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html), and the [Bytecode Alliance AI Tool Use Policy](https://github.com/bytecodealliance/governance/blob/main/AI_TOOL_POLICY.md).
+We're also exploring technical approaches to helping contributors follow this policy, including an `AGENTS.md` for the project to explain the project expectations directly to LLMs, and self-attestation that new contributors are following the policy when they submit CLs. Other open-source projects have similar rules; for instance, see Flutter's [AI contribution policy](https://github.com/flutter/flutter/blob/master/CONTRIBUTING.ai.md), the [LLVM AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html), and the [Bytecode Alliance AI Tool Use Policy](https://github.com/bytecodealliance/governance/blob/main/AI_TOOL_POLICY.md).
 
 The gist is that we encourage each contributor to do their best before requesting a review or posting on an issue. It's fine to send a rough code change but it should be clearly marked as such ("WIP", "unreviewed LLM draft") or be part of a question ("I got stuck here, how do you suggest I proceed?"). Consider your reputation at stake.
 
@@ -60,5 +60,6 @@ Today we have human reviewers and we expect human contributors on the other side
 
 Finally, these new contributor expectations are just our current answer to the new challenges posed by LLMs. Given their rapid progress, it is quite likely that we'll need to revisit our stance soon. We'll address that situation when the time comes.
 
+## Footnotes
 
-[^1]:  Contributions via GitHub PRs or from individuals who have 0 landed CLs in the previous six month window.
+<sup>1</sup> Contributions via GitHub PRs or from individuals who have 0 landed CLs in the previous six month window.
