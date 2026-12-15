@@ -116,6 +116,52 @@ ML-DSA-44 signature in addition to the existing Ed25519 signature. Setting
 (`GOSUMDB=sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8`)
 restores the previous behavior.
 
+### `go test`: workspace-defined vet checks {#vetfiles}
+
+<!-- go.dev/issue/82690, go.dev/issue/82464 -->
+
+This release includes a preview of a new way to publish and share
+automated guardrails without the need for explicit coordination across
+projects or centralized changes to the Go toolchain.
+This experimental [feature](/issue/82464), planned for Go 1.29, allows
+Go packages to declare additional static analyzers that `go test`
+should automatically run when testing either the package itself, or
+other packages that import it.
+This makes it easy to statically enforce your project's internal
+"housekeeping" invariants or detect misuse of its API by clients
+across the Go ecosystem.
+
+When your environment includes `GOEXPERIMENT=vetfiles`, `go test` will
+read `go.vet` files in your project that specify additional
+[analyzers](#analysis) and the packages on which they should be run.
+Consider this example from the root directory of the hypothetical
+`example.com/db` module, which provides a database:
+
+```
+// analyzers for the database
+enable ./...     example.com/db/internal/check.Housekeeping[*]
+enable importers example.com/db/internal/check.SQLQuery
+```
+
+The first declaration
+causes the entire `Housekeeping` suite of analyzers to be run over all
+packages of the `example.com/db` module; these analyzers help enforce
+internal invariants of the database itself.
+The second declaration causes the `SQLQuery` analyzer to run over all
+packages that transitively import the `example.com/db` package.
+This allows the maintainers of the database to point out mistakes in
+their clients' use of the database's SQL query interface, in much the
+same way as `go vet` points out mistakes in calls to the `fmt.Printf`
+function.
+
+<!-- TODO(adonovan): link to the blog post, when I've written it. -->
+
+<!-- TODO(adonovan): update this to a permanent URL. -->
+For more information, read the proposed
+[design](https://go.googlesource.com/proposal/+/refs/changes/01/859301/6/design/82464-go-test-analyzers.md).
+We welcome your feedback.
+
+
 #### `go doc`
 
 <!-- go.dev/issue/54312 -->
@@ -147,47 +193,7 @@ are rejected by the compiler in files whose Go version is go1.28 or later.
 
 The existing `omitzero` analyzer was removed because it deletes `omitempty` tags, which
 were ignored in `encoding/json` but are read in `encoding/json/v2`.
-
-### Gofmt {#gofmt}
-
-<!-- go.dev/issue/76975 -->
-`gofmt` and `go fmt` no longer rewrite ASCII quote sequences (`''`, `` `` ``) in doc
-comments into Unicode smart quotes.
-
-#### Running workspace-defined vet checks in `go test` {#vetfiles}
-
-<!-- go.dev/issue/82690, go.dev/issue/82464 -->
-This release includes an early preview of a feature planned for Go
-1.29 that allows Go projects to customize the set of [analyzers](#analysis) that
-`go test` should run on each package, in addition to the usual set.
-When `GOEXPERIMENT=vetfiles` is enabled, the `go` command reads an
-optional `go.vet` file in each directory that specifies which
-analyzers `go test` should run.
-Consider this example from the root directory of the hypothetical
-`example.com/db` module, which provides a database:
-```
-// Analyzers for the database.
-enable ./...     example.com/db/internal/check.Housekeeping[*]
-enable importers example.com/db/internal/check.SQLQuery
-```
-The first declaration causes the entire
-`Housekeeping` suite of analyzers to be run over all packages of the
-`example.com/db` module; these analyzers help enforce internal
-invariants of the database itself.
-The second declaration causes the `SQLQuery` analyzer to run over all
-packages that transitively import the `example.com/db` package. This
-allows the maintainers of the database to point out mistakes in their
-clients' use of the database's SQL query interface, in much the same
-way as `go vet` points out mistakes in calls to the `fmt.Printf`
-function.
-
-<!-- TODO(adonovan): update this to a permanent URL. -->
-<!-- TODO(adonovan): link to the blog post, when I've written it. -->
-For more information, read the proposed
-[design](https://go.googlesource.com/proposal/+/refs/changes/01/859301/6/design/82464-go-test-analyzers.md).
-We welcome your feedback.
-
-### Vet {#vet}
+### `go vet` {#vet}
 
 <!-- go.dev/issue/17747 -->
 The new [`scannererr`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/scannererr)
@@ -203,6 +209,12 @@ so that iteration errors are correctly distinguished from a smaller result.
 The [`printf`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/printf)
 analyzer now reports formatting a pointer or channel value with `%d`
 (for files targeting Go 1.27 or later).
+
+### `go fmt` {#gofmt}
+
+<!-- go.dev/issue/76975 -->
+`cmd/gofmt` and `go fmt` no longer rewrite ASCII quote sequences (`''`, `` `` ``) in doc
+comments into Unicode smart quotes.
 
 ### Test2json {#test2json}
 
