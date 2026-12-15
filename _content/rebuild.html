@@ -25,13 +25,14 @@ using this script:
 
 <pre>
 apt-get update &&
-apt-get -y install software-properties-common &&
-add-apt-repository universe &&
-apt-get -y install golang-go git msitools &&
+apt-get -y install gcc libc6-dev golang-go git msitools &&
 go run golang.org/x/build/cmd/gorebuild@latest -p=4
 </pre>
 
 <p>
+<code>gcc</code> and <code>libc6-dev</code> provide a C compiler and
+standard C library development files to build the Go 1.4 bootstrap from its C source code.
+<code>golang-go</code> is used to build and run the <code>gorebuild</code> command.
 The installation of <code>git</code> enables <code>gorebuild</code>
 to fetch Go source code from its canonical Git repository, and
 the installation of <code>msitools</code> lets <code>gorebuild</code>
