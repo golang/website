@@ -146,10 +146,10 @@ unspecified, and the two may differ.
 ### Cgo {#cgo}
 
 <!-- go.dev/issue/81662 -->
-Go 1.28 introduces a new experimental mechanism for Go to inter-operate with
+Go 1.28 introduces a new experimental mechanism for Go to interoperate with
 C libraries, which can be enabled by setting `GOEXPERIMENT=cgobindings`, together
 with `CGO_ENABLED=bindings` or `CGO_ENABLED=1`.
-Using this mechanism, a Go package without other C code can call into a pre-compiled C library
+Using this mechanism, a Go package without other C code can call into a precompiled C library
 without the need for a C toolchain at Go build time. Please try this new mode if it
 is suitable for your cgo use cases.
 The experimental binding definitions and [`runtime/cgo`](/pkg/runtime/cgo) changes
@@ -159,7 +159,7 @@ To support this feature, the `runtime/cgo` package has been written so that it
 also can be built without a C toolchain, and so that a full build in the experimental
 `cgobindings` mode can be done without a C toolchain. (`runtime/cgo` still
 requires a C toolchain when built with C sanitizers, but not when built with the Go
-race detector). Please file an issue if you notice any regressions with this new
+race detector.) Please file an issue if you notice any regressions with this new
 implementation. You may set `GOEXPERIMENT=noruntimecgopurego` to disable it.
 
 ### `go test`: workspace-defined vet checks {#vetfiles}
