@@ -367,10 +367,11 @@ We expect that Go 1.30 will require a minor release of Go 1.28 or later for boot
 <!-- go.dev/issue/83009, go.dev/issue/73787 -->
 
 Go now includes support for hardware-accelerated vector operations on
-`GOARCH=amd64`, `GOARCH=arm64`, and `GOARCH=wasm`, as well as emulated support
-on all platforms. Vector operations—also known as SIMD or Single Instruction,
-Multiple Data—can dramatically improve performance when operating on large
-amounts of data, from numerical computations to Go's own garbage collector.
+`GOARCH=amd64`, `GOARCH=arm64`, `GOARCH=wasm`, and `GOARCH=wasm32`, as well as
+emulated support on all platforms. Vector operations—also known as SIMD or
+Single Instruction, Multiple Data—can dramatically improve performance when
+operating on large amounts of data, from numerical computations to Go's own
+garbage collector.
 
 Two new packages provide access to SIMD operations: [`simd`](/pkg/simd) and
 [`simd/archsimd`](/pkg/simd/archsimd). The `simd` package provides an API that
