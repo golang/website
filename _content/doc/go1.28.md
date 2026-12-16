@@ -77,7 +77,7 @@ provided the ability to decode this format via the largely deprecated
 All our public interfaces use this format.
 The `go list -export` command, which writes and reports the location
 of a file of export data for each listed package, uses this format.
-So too does the the standard `go/importer` package,
+So too does the standard `go/importer` package,
 and the `golang.org/x/tools/go/gcexportdata` package
 (though neither of these should be used in new code).
 
@@ -129,14 +129,13 @@ This can be disabled by setting `GOEXPERIMENT=notrimbuildcache`.
 Passing `-h` or `-help` to a `go` subcommand now prints the command's flags and
 their descriptions.
 
-
 ### Cgo {#cgo}
 
 <!-- go.dev/issue/81662 -->
 Go 1.28 introduces a new experimental mechanism for Go to inter-operate with
 C libraries, which can be enabled by setting `GOEXPERIMENT=cgobindings`, together
 with `CGO_ENABLED=bindings` or `CGO_ENABLED=1`.
-Using this mechanism, a Go package without other C code to call into a pre-compiled C library
+Using this mechanism, a Go package without other C code can call into a pre-compiled C library
 without the need for a C toolchain at Go build time. Please try this new mode if it
 is suitable for your cgo use cases.
 The experimental binding definitions and [`runtime/cgo`](/pkg/runtime/cgo) changes
@@ -194,14 +193,13 @@ For more information, read the proposed
 [design](https://go.googlesource.com/proposal/+/refs/changes/01/859301/6/design/82464-go-test-analyzers.md).
 We welcome your feedback.
 
-
-#### `go doc`
+### `go doc` {#go-doc}
 
 <!-- go.dev/issue/54312 -->
-`go doc` no longer rewrites ASCII quote sequences (`''`, `` `` ``) in doc
+`go doc` no longer rewrites ASCII quote sequences (`''`, ``` `` ```) in doc
 comments into Unicode smart quotes.
 
-#### `go fix`
+### `go fix` {#go-fix}
 
 The `go fix` command contains several new analyzers:
 
@@ -210,7 +208,7 @@ that provide the complete import path; they have been obsolete since Go 1.11 int
 
 - [`reflecttypeassert`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize#hdr-Analyzer_reflecttypeassert) suggests replacing two-valued type assertions on the
 result of `(reflect.Value).Interface` (`x, ok := v.Interface().(T)`) with
-`reflect.TypeAssert[T]​(v)`, added in Go 1.25, which avoids allocating the
+`reflect.TypeAssert[T](v)`, added in Go 1.25, which avoids allocating the
 intermediate interface value.
 
 - [`slicesclip`](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize#hdr-Analyzer_slicesclip) suggests replacing full slice expressions of the
@@ -226,6 +224,7 @@ are rejected by the compiler in files whose Go version is go1.28 or later.
 
 The existing `omitzero` analyzer was removed because it deletes `omitempty` tags, which
 were ignored in `encoding/json` but are read in `encoding/json/v2`.
+
 ### `go vet` {#vet}
 
 <!-- go.dev/issue/17747 -->
@@ -246,7 +245,7 @@ analyzer now reports formatting a pointer or channel value with `%d`
 ### `go fmt` {#gofmt}
 
 <!-- go.dev/issue/76975 -->
-`cmd/gofmt` and `go fmt` no longer rewrite ASCII quote sequences (`''`, `` `` ``) in doc
+`cmd/gofmt` and `go fmt` no longer rewrite ASCII quote sequences (`''`, ``` `` ```) in doc
 comments into Unicode smart quotes.
 
 ### Test2json {#test2json}
@@ -542,14 +541,14 @@ The new [`Deprecated`](/pkg/go/doc#Deprecated) function reports the deprecation 
 
 <!-- go.dev/issue/54312 -->
 <!-- go.dev/issue/76975 -->
-Doc comment parsing no longer rewrites ASCII quote sequences (`''`, `` `` ``)
+Doc comment parsing no longer rewrites ASCII quote sequences (`''`, ``` `` ```)
 into Unicode smart quotes.
 
 #### [`go/format`](/pkg/go/format/)
 
 <!-- go.dev/issue/76975 -->
 Formatting Go source code no longer rewrites ASCII quote sequences (`''`,
-`` `` ``) in doc comments into Unicode smart quotes.
+``` `` ```) in doc comments into Unicode smart quotes.
 
 #### [`go/parser`](/pkg/go/parser/)
 
@@ -851,7 +850,7 @@ made with [`Since`](/pkg/time#Since).
 The aix/ppc64 port (`GOOS=aix GOARCH=ppc64`) has been marked [broken](/wiki/PortingPolicy#broken-ports).
 See [issue 83648](/issue/83648) for details.
 
-### Darwin
+### Darwin {#darwin}
 
 <!-- go.dev/issue/82086 -->
 
