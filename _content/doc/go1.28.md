@@ -352,21 +352,39 @@ We expect that Go 1.30 will require a minor release of Go 1.28 or later for boot
 
 <!-- go.dev/issue/83009, go.dev/issue/73787 -->
 
-The new [`simd`](/pkg/simd) and [`simd/archsimd`](/pkg/simd/archsimd) packages provide access to SIMD
-(single instruction, multiple data) operations. The [`simd`](/pkg/simd) package
-provides portable, vector-size-agnostic types and operations, and the
-[`simd/archsimd`](/pkg/simd/archsimd) package provides architecture-specific vector types and
-operations on amd64, arm64, and WebAssembly.
+Go now includes support for hardware-accelerated vector operations on
+`GOARCH=amd64`, `GOARCH=arm64`, and `GOARCH=wasm`, as well as emulated support
+on all platforms. Vector operations—also known as SIMD or Single Instruction,
+Multiple Data—can dramatically improve performance when operating on large
+amounts of data, from numerical computations to Go's own garbage collector.
 
-These packages, and the compiler support for them, can be disabled by
-setting `GOEXPERIMENT=nosimdstable` at build time. This setting is
-expected to be removed in a future release.
+Two new packages provide access to SIMD operations: [`simd`](/pkg/simd) and
+[`simd/archsimd`](/pkg/simd/archsimd). The `simd` package provides an API that
+is completely portable across architectures, old and new CPU models, and even
+different hardware vector sizes. It uses function multi-compilation, so a
+single binary can run across a range of CPU models while automatically taking
+advantage of the best SIMD capabilities and optimizations, as well as the widest
+supported vectors, detected at run time.
 
-Additional, experimental API, including arm64 SVE support, is available
-by setting `GOEXPERIMENT=simd` at build time. That API is not subject
-to the Go 1 compatibility promise.
+The `simd/archsimd` package provides architecture-specific APIs that differ
+between platforms, akin to how the [`syscall`](/pkg/syscall) package differs
+between operating systems. The `archsimd` API is broader than the `simd` API
+but also exposes more of the per-architecture complexities of SIMD code, such as
+CPU feature checks.
 
-TODO: Expand.
+The two packages work together, and you can fluidly move data between them, so
+you get the best of both worlds: you can write portable SIMD code and dip into
+architecture-specific operations when you need a boost from a particular unusual
+instruction.
+
+These packages and their compiler support can be disabled by setting
+`GOEXPERIMENT=nosimdstable` at build time. This setting is expected to be
+removed in a future release.
+
+Additional experimental APIs, including arm64 SVE support and more coverage of
+amd64 AVX operations, are available by setting `GOEXPERIMENT=simd` at build
+time. These APIs are not subject to the
+[Go 1 compatibility promise](/doc/go1compat).
 
 ### New go/types/exportdata package {#go_types_exportdata}
 
@@ -753,27 +771,6 @@ regular expression.
 <!-- go.dev/issue/21865 -->
 The experimental [`runtime/secret`](/pkg/runtime/secret) package (enabled with
 `GOEXPERIMENT=runtimesecret`) now supports `linux/loong64`.
-
-#### [`simd`](/pkg/simd/)
-
-<!-- 6-stdlib/99-minor/simd/83009.md -->
-The new [`simd`](/pkg/simd) package provides portable, vector-size-agnostic SIMD
-types and operations. On architectures supported by [`simd/archsimd`](/pkg/simd/archsimd),
-the simd package uses multi-compilation and runtime feature detection to
-transparently utilize the largest vectors and latest CPU features
-supported by the hardware a program is running on, regardless of where
-it was compiled. On unsupported architectures, or if hardware vector
-acceleration isn't available, it falls back to emulation.
-<!-- go.dev/issue/83009 -->
-<!-- TODO: expand into a release note section for simd and simd/archsimd. -->
-
-#### [`simd/archsimd`](/pkg/simd/archsimd/)
-
-<!-- 6-stdlib/99-minor/simd/archsimd/83009.md -->
-The new [`simd/archsimd`](/pkg/simd/archsimd) package provides access to architecture-specific
-SIMD (single instruction, multiple data) vector types and operations on
-amd64, arm64, and wasm.
-<!-- go.dev/issue/83009 -->
 
 #### [`strconv`](/pkg/strconv/)
 
