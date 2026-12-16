@@ -45,6 +45,21 @@ string(97)      // invalid: 97 is not a rune constant
 
 ## Tools {#tools}
 
+### Build speed {#buildspeed}
+
+The `go` command and the compiler employ an optimization
+called "[early export](/issue/15734)" to reduce the latency on
+the critical path of the build: as soon as the compiler has finished
+type checking, it writes the export data and notifies the build
+system, which unblocks the next downstream compilation without waiting
+for the compiler to finish its main task of generating object code.
+
+In addition, the compiler does [less work](/cl/856943) when compiling generics
+and creates roughly 20% smaller object files on average.
+
+Based on these and many other optimizations, builds are typically
+about 20% faster in Go 1.28.
+
 ### Changes to type export data {#exportdata}
 
 This release includes a major overhaul of type export data, which is
@@ -88,14 +103,6 @@ package documentation for details. And it encodes source positions
 losslessly; previously, line numbers were preserved, but both column
 numbers and the effects of [`//line` directives](/wiki/Comments#line)
 were not.
-
-<!-- strictly orthogonal, but thematically related: -->
-In addition, the `go` command and the compiler employ an optimization
-called "[early export](/issue/15734)" to reduce the latency on
-the critical path of the build: as soon as the compiler has finished
-type checking, it writes the export data and notifies the build
-system, which unblocks the next downstream compilation without waiting
-for the compiler to finish its main task of generating object code.
 
 ### Go command {#go-command}
 
