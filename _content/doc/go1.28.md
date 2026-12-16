@@ -833,6 +833,25 @@ The `openbsd/amd64` port now supports the PIE build mode (`-buildmode=pie`).
 A fully 32-bit implementation of the WebAssembly port has been added under `GOARCH=wasm32` on `GOOS=wasip1`. This is similar to `GOARCH=wasm`, except that pointers and `int` are 32-bit, providing better interoperability with the host.
 Compared to `GOARCH=wasm`, this port is expected to use a smaller amount of the linear memory.
 
+<!-- go.dev/issue/81963 -->
+
+For `GOARCH=wasm`, the `GOWASM` environment variable now accepts a new
+value, `stackswitch`.
+When the `GOWASM=stackswitch` feature flag is set at build time, the runtime
+uses experimental WebAssembly
+[stack switching](https://github.com/WebAssembly/stack-switching)
+continuations to switch goroutines instead of unwinding and rewinding the
+WebAssembly stack.
+This allows the compiler to generate structured control flow, resulting in some initial general performance optimizations.
+Binaries are about 7% smaller and most code runs faster.
+
+See the [WebAssembly wiki page](/wiki/WebAssembly) for supported engines,
+versions, platforms, and flags.
+See [issue 81963](/issue/81963) for details and to provide feedback.
+
+Special thanks to Ezra Cooper at the University of Edinburgh for
+contributing to the design and implementation of this work.
+
 ## TODO
 
 ### TODO: accepted [proposal 63659](/issue/63659) (from RELNOTE comment in [CL 802680](/cl/802680))
