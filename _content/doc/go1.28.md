@@ -165,7 +165,7 @@ across the Go ecosystem.
 
 When your environment includes `GOEXPERIMENT=vetfiles`, `go test` will
 read `go.vet` files in your project that specify additional
-[analyzers](#analysis) and the packages on which they should be run.
+[analyzers](#go_analysis) and the packages on which they should be run.
 Consider this example from the root directory of the hypothetical
 `example.com/db` module, which provides a database:
 
@@ -386,21 +386,6 @@ amd64 AVX operations, are available by setting `GOEXPERIMENT=simd` at build
 time. These APIs are not subject to the
 [Go 1 compatibility promise](/doc/go1compat).
 
-### New go/types/exportdata package {#go_types_exportdata}
-
-<!-- go.dev/issue/69491 -->
-
-The new [`go/types/exportdata`](/pkg/go/types/exportdata) package provides a codec for type
-export data. [`Encode`](/pkg/go/types/exportdata#Encode) returns an encoding of a [`go/types.Package`](/pkg/go/types#Package),
-and [`Decode`](/pkg/go/types/exportdata#Decode) reconstructs the package from that encoding, allowing
-tools to save and reload type information without type-checking
-from source. The encoding may be "deep", describing all objects
-reachable from the package's API, or "shallow", describing only the
-package's own objects.
-This package may be used to decode the files produced by `go list -export`.
-
-See the [Type export data](#exportdata) section for an overview.
-
 ### TLS certificate revocation checking with UPKI {#upki}
 
 <!-- go.dev/issue/82402 -->
@@ -425,6 +410,39 @@ Signed Certificate Timestamps (SCTs). The new
 [`Config.UPKIRevocation`](/pkg/crypto/tls#Config.UPKIRevocation)
 field lets applications configure an explicit cache directory, change how
 inconclusive checks are handled, or disable checking entirely.
+
+### New go/analysis package {#go_analysis}
+
+<!-- 6-stdlib/99-minor/go/analysis/82465.md -->
+<!-- go.dev/issue/82465 -->
+
+The API of the Go analysis framework, first published in 2019 at
+[`golang.org/x/tools/go/analysis`](https://pkg.go.dev/golang.org/x/tools/go/analysis) as part of the Go 1.12 reorganization
+of `cmd/vet`, is now part of the standard library.
+The new [`go/analysis`](/pkg/go/analysis) package declares the types, such as [`Analyzer`](/pkg/go/analysis#Analyzer),
+[`Pass`](/pkg/go/analysis#Pass), and [`Diagnostic`](/pkg/go/analysis#Diagnostic), that define the interface between analysis
+drivers (such as `cmd/vet`, `gopls`, and `staticcheck`), and specific
+analyzers (sometimes called checks or linters).
+Aside from the package path, the actual API is identical.
+
+Publishing these interfaces in the standard library is a necessary
+step towards [running workspace-defined vet checks in `go test`](#vetfiles),
+described above.
+
+### New go/types/exportdata package {#go_types_exportdata}
+
+<!-- go.dev/issue/69491 -->
+
+The new [`go/types/exportdata`](/pkg/go/types/exportdata) package provides a codec for type
+export data. [`Encode`](/pkg/go/types/exportdata#Encode) returns an encoding of a [`go/types.Package`](/pkg/go/types#Package),
+and [`Decode`](/pkg/go/types/exportdata#Decode) reconstructs the package from that encoding, allowing
+tools to save and reload type information without type-checking
+from source. The encoding may be "deep", describing all objects
+reachable from the package's API, or "shallow", describing only the
+package's own objects.
+This package may be used to decode the files produced by `go list -export`.
+
+See the [Type export data](#exportdata) section for an overview.
 
 ### Minor changes to the library {#minor_library_changes}
 
@@ -508,24 +526,6 @@ rather than returning a negative number.
 The new [`FlagSet.All`](/pkg/flag#FlagSet.All) method returns an iterator over all the flags in the `FlagSet`;
 the function [`All`](/pkg/flag#All) does the same for the global [`CommandLine`](/pkg/flag#CommandLine) flag set.
 The new [`Flag.IsSet`](/pkg/flag#Flag.IsSet) field indicates whether the flag has been set.
-
-#### [`go/analysis`](/pkg/go/analysis/) {#analysis}
-
-<!-- 6-stdlib/99-minor/go/analysis/82465.md -->
-<!-- go.dev/issue/82465 -->
-
-The API of the Go analysis framework, first published in 2019 at
-[`golang.org/x/tools/go/analysis`](https://pkg.go.dev/golang.org/x/tools/go/analysis) as part of the Go 1.12 reorganization
-of `cmd/vet`, is now part of the standard library.
-The new [`go/analysis`](/pkg/go/analysis) package declares the types, such as [`Analyzer`](/pkg/go/analysis#Analyzer),
-[`Pass`](/pkg/go/analysis#Pass), and [`Diagnostic`](/pkg/go/analysis#Diagnostic), that define the interface between analysis
-drivers (such as `cmd/vet`, `gopls`, and `staticcheck`), and specific
-analyzers (sometimes called checks or linters).
-Aside from the package path, the actual API is identical.
-
-Publishing these interfaces in the standard library is a necessary
-step towards [running workspace-defined vet checks in `go test`](#vetfiles),
-described above.
 
 #### [`go/build`](/pkg/go/build/)
 
