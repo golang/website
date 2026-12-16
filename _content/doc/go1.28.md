@@ -134,7 +134,8 @@ their descriptions.
 
 <!-- go.dev/issue/81662 -->
 Go 1.28 introduces a new experimental mechanism for Go to inter-operate with
-C libraries, which can be enabled by setting `CGO_ENABLED=bindings` or `CGO_ENABLED=1`.
+C libraries, which can be enabled by setting `GOEXPERIMENT=cgobindings`, together
+with `CGO_ENABLED=bindings` or `CGO_ENABLED=1`.
 Using this mechanism, a Go package without other C code to call into a pre-compiled C library
 without the need for a C toolchain at Go build time. Please try this new mode if it
 is suitable for your cgo use cases.
