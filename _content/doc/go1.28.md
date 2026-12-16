@@ -129,6 +129,13 @@ This can be disabled by setting `GOEXPERIMENT=notrimbuildcache`.
 Passing `-h` or `-help` to a `go` subcommand now prints the command's flags and
 their descriptions.
 
+<!-- A clarification about build IDs for go build and go list: -->
+Recall that both `go build` and `go list` report a build ID, which is a hash
+incorporating the source bits of the input. Importantly, build IDs are
+deterministic, and any change to the input source causes the build ID to change.
+Note that the specific algorithm by which each tool reports its build ID is
+unspecified, and the two may differ.
+
 ### Cgo {#cgo}
 
 <!-- go.dev/issue/81662 -->
