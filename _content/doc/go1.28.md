@@ -102,50 +102,6 @@ and creates roughly 20% smaller object files on average.
 Based on these and many other optimizations, builds are typically
 about 20% faster in Go 1.28.
 
-### Changes to type export data {#exportdata}
-
-This release includes a major overhaul of type export data, which is
-the binary file format used to serialize the type information for a
-package. Export data enables separate compilation: it allows the
-compiler to emit just a summary of the API of a lower-level package
-then later use that summary when compiling a higher-level package that
-imports it.
-
-Historically, we have provided a measure of interoperation between the
-two different forms of export data produced by the compiler and by
-Go's standard library type checker `go/types`, whose export data could
-be read and written using the
-[`golang.org/x/tools/go/gcexportdata`](https://pkg.go.dev/golang.org/x/tools/go/gcexportdata)
-package.
-However, this compatibility imposed a major drag on compiler developers.
-This release [decouples](/issue/69491) the two formats so that the compiler's
-("unified") format is internal, produced and consumed only by
-the compiler, using an unstable protocol that allows it to be easily
-changed by compiler developers at any time.
-The `gcexportdata` package will no longer be able to read this format.
-
-The standard library includes a new package,
-[`go/types/exportdata`](/pkg/go/types/exportdata), which provides
-functions to encode and decode
-[`types.Package`](/pkg/go/types#Package) data structures in the
-stable, versioned ("indexed") format. (The standard library previously
-provided the ability to decode this format via the largely deprecated
-[`go/importer`](/pkg/go/importer) package; the ability to encode is new.)
-All our public interfaces use this format.
-The `go list -export` command, which writes and reports the location
-of a file of export data for each listed package, uses this format.
-So too does the standard `go/importer` package,
-and the `golang.org/x/tools/go/gcexportdata` package
-(though neither of these should be used in new code).
-
-The `go/types/exportdata` package also exposes the first public
-interface for writing export data in "shallow" form, which may be more
-efficient for interactive-latency applications such as gopls; see the
-package documentation for details. And it encodes source positions
-losslessly; previously, line numbers were preserved, but both column
-numbers and the effects of [`//line` directives](/wiki/Comments#line)
-were not.
-
 ### Go command {#go-command}
 
 <!-- go.dev/issue/81250 -->
@@ -178,13 +134,6 @@ This can be disabled by setting `GOEXPERIMENT=notrimbuildcache`.
 <!-- go.dev/issue/63659 -->
 Passing `-h` or `-help` to a `go` subcommand now prints the command's flags and
 their descriptions.
-
-<!-- A clarification about build IDs for go build and go list: -->
-Recall that both `go build` and `go list` report a build ID, which is a hash
-incorporating the source bits of the input. Importantly, build IDs are
-deterministic, and any change to the input source causes the build ID to change.
-Note that the specific algorithm by which each tool reports its build ID is
-unspecified, and the two may differ.
 
 ### Cgo {#cgo}
 
@@ -311,6 +260,64 @@ comments into Unicode smart quotes.
 When invoked with a command (`go tool test2json cmd...`), `test2json` now
 synthesizes an `"output"` JSON event if the command exits with a non-zero
 status, matching the output of `go test -json`.
+
+### Changes to type export data {#exportdata}
+
+The large majority of Go users are unaffected by this change, but for
+authors of build systems or analysis tools that might be doing
+manual inspection of compiler archives or other bespoke decoding of export data,
+some updates may be needed.
+
+This release includes a major overhaul of type export data,
+which is the binary file format used to serialize the type information for a
+package. Export data enables separate compilation: it allows the
+compiler to emit just a summary of the API of a lower-level package
+then later use that summary when compiling a higher-level package that
+imports it.
+
+Historically, we have provided a measure of interoperation between the
+two different forms of export data produced by the compiler and by
+Go's standard library type checker `go/types`, whose export data could
+be read and written using the
+[`golang.org/x/tools/go/gcexportdata`](https://pkg.go.dev/golang.org/x/tools/go/gcexportdata)
+package.
+However, this compatibility imposed a major drag on compiler developers.
+This release [decouples](/issue/69491) the two formats so that the compiler's
+("unified") format is internal, produced and consumed only by
+the compiler, using an unstable protocol that allows it to be easily
+changed by compiler developers at any time.
+The `gcexportdata` package will no longer be able to read this format.
+
+The standard library includes a new package,
+[`go/types/exportdata`](/pkg/go/types/exportdata), which provides
+functions to encode and decode
+[`types.Package`](/pkg/go/types#Package) data structures in the
+stable, versioned ("indexed") format. (The standard library previously
+provided the ability to decode this format via the largely deprecated
+[`go/importer`](/pkg/go/importer) package; the ability to encode is new.)
+All our public interfaces use this format.
+The `go list -export` command, which writes and reports the location
+of a file of export data for each listed package, uses this format.
+So too does the standard `go/importer` package,
+and the `golang.org/x/tools/go/gcexportdata` package
+(though neither of these should be used in new code).
+
+The `go/types/exportdata` package also exposes the first public
+interface for writing export data in "shallow" form, which may be more
+efficient for interactive-latency applications such as gopls; see the
+package documentation for details. And it encodes source positions
+losslessly; previously, line numbers were preserved, but both column
+numbers and the effects of [`//line` directives](/wiki/Comments#line)
+were not.
+
+<!-- A clarification about build IDs for go build and go list: -->
+As part of this work, the algorithm for computing build IDs as
+reported by `go list` has changed and might no longer agree
+with build IDs produced by `go build`.
+Importantly, build IDs are still deterministic, and any change to
+the input source causes the build ID to change.
+Note that the specific algorithm by which each tool reports its build ID is
+unspecified, and the two are allowed to differ.
 
 ## Runtime {#runtime}
 
