@@ -165,14 +165,9 @@ var featuredFiles = []Feature{
 		fileRE:       regexp.MustCompile(`\.windows-amd64\.msi$`),
 	},
 	{
-		Platform:     "Apple macOS (ARM64)",
+		Platform:     "Apple macOS",
 		Requirements: "macOS 13 or later, Apple 64-bit processor",
 		fileRE:       regexp.MustCompile(`\.darwin-arm64\.pkg$`),
-	},
-	{
-		Platform:     "Apple macOS (x86-64)",
-		Requirements: "macOS 13 or later, Intel 64-bit processor",
-		fileRE:       regexp.MustCompile(`\.darwin-amd64\.pkg$`),
 	},
 	{
 		Platform:     "Linux",
