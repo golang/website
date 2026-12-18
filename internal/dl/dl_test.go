@@ -108,6 +108,7 @@ func TestHighlightedFiles(t *testing.T) {
 		{Filename: "go1.17.src.tar.gz", Version: "go1.17", OS: "", Arch: "", Kind: "source"},
 		{Filename: "go1.17.linux-386.tar.gz", Version: "go1.17", OS: "linux", Arch: "386", Kind: "archive"},
 		{Filename: "go1.17.linux-amd64.tar.gz", Version: "go1.17", OS: "linux", Arch: "amd64", Kind: "archive"},
+		{Filename: "go1.17.linux-arm64.tar.gz", Version: "go1.17", OS: "linux", Arch: "arm64", Kind: "archive"},
 		{Filename: "go1.17.darwin-amd64.tar.gz", Version: "go1.17", OS: "darwin", Arch: "amd64", Kind: "archive"},
 		{Filename: "go1.17.darwin-amd64.pkg", Version: "go1.17", OS: "darwin", Arch: "amd64", Kind: "installer"},
 		{Filename: "go1.17.darwin-arm64.tar.gz", Version: "go1.17", OS: "darwin", Arch: "arm64", Kind: "archive"},
@@ -130,9 +131,9 @@ func TestHighlightedFiles(t *testing.T) {
 	got := strings.Join(highlighted, "\n")
 	want := strings.Join([]string{
 		"go1.17.src.tar.gz",
-		"go1.17.darwin-amd64.pkg",
 		"go1.17.darwin-arm64.pkg",
 		"go1.17.linux-amd64.tar.gz",
+		"go1.17.linux-arm64.tar.gz",
 		"go1.17.windows-amd64.msi",
 		"go1.17.windows-arm64.msi",
 	}, "\n")
