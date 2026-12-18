@@ -36,8 +36,8 @@ inputs with a hardened [form-parsing API](#net-http), while clients get a
 rewritten [`net/http.Transport` connection pool](#net-http) with consistent
 limits across HTTP/1 and HTTP/2 and fewer redundant HTTP/2 connections.
 
-Security gets stronger as Go accelerates its transition to post-quantum
-cryptography<!-- TODO link to /blog/go-256ecc-pqc once CL 874601 lands -->,
+Security gets stronger as Go [accelerates its transition to post-quantum
+cryptography](/blog/go-256ecc-pqc),
 adding [ML-DSA-44 verification for `sum.golang.org`](#go-command) and tightening
 TLS defaults and controls around 256-bit ECC, alongside optimizations that speed
 up ML-KEM, ML-DSA, and SHA-3. Go 1.28 also adds automatic [TLS certificate
