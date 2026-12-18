@@ -135,6 +135,27 @@ This can be disabled by setting `GOEXPERIMENT=notrimbuildcache`.
 Passing `-h` or `-help` to a `go` subcommand now prints the command's flags and
 their descriptions.
 
+### Restricted build mode {#restricted-build}
+
+<!-- CL 865662, CL 875306 -->
+The new `GORESTRICTEDBUILD` environment variable (default `0`) can be set to
+`1` to run `go build`, `go install`, `go list`, `go vet`, `go fix`, and
+`go test -c` in a restricted mode that prevents direct invocation of external
+VCS and C toolchain binaries. This mode is intended to reduce the risk of
+arbitrary code execution when building or inspecting untrusted Go modules.
+
+When `GORESTRICTEDBUILD=1` is set, these commands force `CGO_ENABLED=0` (unless
+[`CGO_ENABLED=bindings`](#cgo) is explicitly set), require internal linking, set
+`-buildvcs=false` (rejecting `-buildvcs=true`), disallow VCS module fetches,
+and reject non-standard `.syso` files and C-dependent build options.
+
+`GORESTRICTEDBUILD=1` is not a sandbox and is not designed to prevent explicit
+execution of untrusted code. It does not restrict commands that intentionally
+execute code, such as `go run`, `go test` (without `-c`), `go generate`, or
+`go tool`, nor does it override explicitly configured external commands or
+toolchain selection (such as `-toolexec`, `-vettool`, `-fixtool`, `GOCACHEPROG`,
+or `GOTOOLCHAIN`). See `go help environment` for more information.
+
 ### Cgo {#cgo}
 
 <!-- go.dev/issue/81662 -->
