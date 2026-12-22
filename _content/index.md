@@ -252,7 +252,7 @@ func main() {
                 height="148"
                 width="229"
                 src="/images/gophers/biplane.svg"
-                alt="Go Gopher is skateboarding.">
+                alt="Go Gopher in a biplane.">
             </div>
             <div class="WhyGo-reasonShowMoreLink">
               <a href="/solutions/use-cases" aria-describedby="newwindow-description">More use cases 
